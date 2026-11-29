@@ -30,6 +30,7 @@ preview_width = 320
 activation_mode = "double_click"
 typing_mode = "search"
 drop_action = "menu"
+browse_archives = true
 switch_to_new_tab = true
 confirm_permanent_deletion = true
 confirm_drive_removal = true
@@ -98,6 +99,7 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom and so
 | `drop_action` | `"menu"` | Drop without a modifier: `"menu"` opens a menu at the pointer, `"copy"` copies, `"move"` moves. `Ctrl`, `Shift` and `Alt` take priority; Trash, items from Trash and non-native folders keep fixed behavior |
 | `always_show_full_path` | `false` | Show the current folder's absolute path or location URI in an editable field. Applies live |
 | `single_click_location_edit` | `false` | When breadcrumbs are shown, edit the path with a single click on the current breadcrumb or unused space |
+| `browse_archives` | `true` | Open browses supported archives in Luciole; `false` opens them in the default application. **Browse Archive** stays in the context menu |
 | `confirm_permanent_deletion` | `true` | Ask before permanently deleting, including `Shift+Delete` and selections in Trash; Empty Trash always asks |
 | `confirm_drive_removal` | `true` | Ask before Safely Remove, Eject or Unmount from the sidebar or its context menu |
 | `show_permanent_deletion` | `false` | Show Delete Permanently in context menus outside Trash; `Shift+Delete` and Trash actions work either way |
