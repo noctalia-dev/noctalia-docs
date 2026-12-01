@@ -20,7 +20,9 @@ It works on local folders. Trash, Recent and network folders cannot be analyzed.
 
 The list on the left ranks the items in the current folder by size. The chart on the right shows the same items as a **Treemap** of nested boxes or as a **Sunburst** of rings; switch between them at the top. Small items are grouped into one box or ring segment.
 
-Sizes are the disk space actually used, so sparse files count only their written parts and hardlinked files count once. The scan stays on the folder's file system and skips anything mounted inside it. The footer reports skipped mounts and unreadable items.
+Sizes are the disk space actually used, so sparse files count only their written parts and hardlinked files count once, always under the same one of their paths. The scan stays on the folder's file system and skips anything mounted inside it. The footer reports skipped mounts, unreadable items and items that changed during the scan.
+
+A scan covers up to 2 million items. **Settings → Views → Disk Usage Limit** raises or lowers this, or removes it with **No Limit**; a folder with more items shows a partial result and the footer says the limit was reached. Which items make it into a partial result can differ from one scan to the next. A changed limit applies from the next scan or **Rescan**. Every scanned item stays in memory while the view is open, roughly 70 bytes each.
 
 ## Move around
 
