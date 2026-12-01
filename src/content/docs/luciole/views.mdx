@@ -30,7 +30,9 @@ Selecting a folder reveals its child column; selecting another folder replaces t
 
 ![Columns view showing three folder levels](../../../assets/luciole/views-columns.webp)
 
-`Right` or `Enter` moves into the selected folder with its first item selected. `Left`, `Backspace` or `Alt+Up` moves back to the parent column. **Settings → Views → Show Parent Folders** is on by default; turn it off to start at the current folder alone.
+`Right` or `Enter` moves into the selected folder with its first item selected. `Left`, `Backspace` or `Alt+Up` moves back to the parent column; in the first column it adds the parent folder's column in front. Back and Forward retrace the folders you opened, including ones opened by selecting them in a column. **Settings → Views → Show Parent Folders** is on by default: columns then start at the nearest folder in Places, such as Home, or at the drive it is on. Turn it off to start at the current folder alone. Columns keep their width; a short chain leaves empty space after the last column.
+
+The current folder is the deepest open column. The location bar and tab title show it, and New Folder, New File, Paste, Open Terminal Here, Copy Path and Pin go into it; the new item dialogs show its path under their title. Right-clicking the empty part of a column closes the columns after it, so its menu works on that column's folder.
 
 ## Sort items
 
