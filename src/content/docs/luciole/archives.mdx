@@ -38,9 +38,9 @@ You can also drop one archive on a folder and choose **Extract Here** from the m
 
 For a nested archive, the default extraction destination is beside the original outer archive. **Extract Here** uses that folder too.
 
-Before extracting, Luciole checks that temporary storage and the destination have enough space. This is an estimate, so write errors are still reported. Archives that are unsafe or unsupported are refused with a message.
+Extraction uses a private hidden staging folder beside its destination and checks available space there. A small `/tmp` does not limit the size of the extracted output. Capacity checks are estimates, so write errors are still reported. Archives that are unsafe or unsupported are refused with a message.
 
-Temporary storage follows `TMPDIR`, including private per-user folders configured through pam_tmpdir. Ancestors above the temporary and destination folders can allow search access while hiding directory listings.
+Opening archive members, creating archives and provider scratch files still use temporary storage following `TMPDIR`, including private per-user folders configured through pam_tmpdir. Ancestors above the temporary and destination folders can allow search access while hiding directory listings.
 
 ## Supported inputs
 
