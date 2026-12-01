@@ -42,6 +42,16 @@ Shown hidden items sort among visible ones by default. **Hidden Last**, in the *
 
 **Size** orders folders by the size of everything inside them, in every view. Luciole counts it in the background on local drives while **Calculate Folder Sizes** is on, and a folder still being counted sorts after the others until its size is known. Network folders and links to folders are not counted.
 
+## Group items
+
+Choose **Group By → Type** or **Date Modified** from the main menu or the folder background menu. The toolbar's **Sort** menu offers the same choices. **None**, the default, turns grouping off. Grouping works in List and Grid; each group has a Tertiary-colored label and a neutral separator. Groups cannot be collapsed or selected as a whole.
+
+Sorting still orders the files inside each group. Type groups use the same descriptions as the **Type** column, such as **PNG image** and **PDF document**. With **Folders First**, the folder group comes first; other type groups follow their labels alphabetically. Files awaiting their type appear under **Loading Metadata** and move when details arrive.
+
+Date groups run from **Future**, **Today** and **Yesterday** through earlier this week, last week, earlier this month, last month and older files. Weeks begin on Monday, and days follow your local timezone. Missing dates appear last under **Unknown Date**. Date headings update across midnight while the folder stays open. Empty groups disappear when you filter.
+
+Expanded list folders keep their children in the parent's group. Columns view and file pickers keep their ordinary layout. Grouping follows the same defaults and optional per-folder saving as sorting.
+
 ## Choose list columns
 
 **Settings → List Columns** controls which columns show and their order. Extra columns include accessed and created time, owner, group, permissions and location. Missing metadata shows as unavailable.
@@ -71,7 +81,7 @@ Opening uses double-click by default. **Settings → General** offers single-cli
 
 ## Remember a view per folder
 
-Turn on **Settings → Views → Remember View and Sort per Folder** so the sort menu, list headers and the Grid/List choice change only the current folder. The folder keeps them in every tab and window and across restarts, so Downloads can sort by **Created** while everything else sorts by name.
+Turn on **Settings → Views → Remember View and Sort per Folder** so sorting, grouping and the Grid/List choice change only the current folder. The folder keeps them in every tab and window and across restarts, so Downloads can group by **Date Modified** while everything else stays ungrouped.
 
 Folders you never changed follow the defaults. Choose **Use Default View for This Folder**, at the end of the **Sort** menu, to remove its own settings.
 

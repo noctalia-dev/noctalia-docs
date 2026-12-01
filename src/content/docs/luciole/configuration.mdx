@@ -43,6 +43,7 @@ show_folder_in_title = true
 background_opacity = 1.0
 corner_radius_scale = 1.0
 sort_by = "name"
+group_by = "none"
 directories_first = true
 hidden_last = false
 ```
@@ -59,7 +60,7 @@ Themes that declare `FollowsColorScheme=true` in their `index.theme` (Breeze, Te
 
 ## Browser preferences
 
-All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom and sorting keys set the defaults for new pages; existing pages keep their state. Other keys apply to the whole application.
+All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom, sorting and grouping keys set the defaults for new pages; existing pages keep their state. Other keys apply to the whole application.
 
 | Key | Default | Accepted values / meaning |
 | --- | --- | --- |
@@ -110,6 +111,7 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom and so
 | `single_window` | `false` | Keep one window: launches with a path and FileManager1 show-items requests open tabs in it, launches without a path raise it, New Window opens a tab, and tab-moving entries leave the menus |
 | `terminal_command` | `""` | Terminal command with optional arguments, for example `"foot"`; empty uses `$TERMINAL`, then automatic discovery. See [Opening files](/luciole/opening-files/) |
 | `sort_by` | `"name"` | `"name"`, `"type"`, `"size"`, `"modified"`, `"accessed"`, `"created"`, `"owner"`, `"group"`, `"permissions"`, `"location"` |
+| `group_by` | `"none"` | `"none"`, `"type"`, `"modified"`; List/Grid headings, with sorting inside each group. Follows optional per-folder saving; Columns and file pickers stay ungrouped |
 | `sort_descending` | `false` | Reverse sort direction |
 | `directories_first` | `true` | Group folders, and links to local folders, before files |
 | `hidden_last` | `false` | Sort shown hidden items after visible ones; `directories_first` applies within each group |
