@@ -36,6 +36,8 @@ File Operations reports the move and asks about existing names. For folders you 
 
 `Shift+Delete` removes the selected native items for good, including folder contents. Symbolic links are removed without touching their targets.
 
+An empty native folder can be deleted even when its permissions are `0000`, provided its parent permits removal. The same applies to a regular file without read or write permission. Nonempty folders need the access required to enter them and remove their contents. Deletion does not change permissions.
+
 By default it asks first. The dialog opens with **Cancel** focused, so `Enter` cancels and `Escape` closes it. `Tab` and `Shift+Tab` cycle the controls, `Left` and `Right` switch between **Cancel** and **Delete**, and **Delete** activates once preparation finishes. Turn off **Settings → General → Confirm Permanent Deletion** to delete at once, including items already in Trash.
 
 :::caution
