@@ -17,6 +17,8 @@ When copying or moving to removable storage or mounted network shares, progress 
 
 A move between separate mount points can require copying and then removing the original, even when both folders are on the same drive. This includes separate bind mounts of folders on NTFS-3G. Luciole finishes writing the destination before removing the copied sources.
 
+Folder transfers to NTFS-3G and their Undo/Redo check folder contents without treating a change in the filesystem's directory index size as a file edit. Actual changes to copied files or folder contents still invalidate history.
+
 To copy paths as text, use **Copy Location**: **Path** (`Ctrl+Alt+C`) or **URI** (`Ctrl+Alt+U`). Several items are separated by newlines. To change these shortcuts, see [keybinds](/luciole/keybinds/).
 
 ## Administrator access
