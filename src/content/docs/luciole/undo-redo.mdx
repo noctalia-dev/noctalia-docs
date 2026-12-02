@@ -15,12 +15,13 @@ The main menu and the folder background menu name the pending action, such as **
 | Copy | Deletes the unchanged copies; originals stay | Copies again from the source's current contents |
 | Create Links | Deletes only the created links | Recreates links with the same targets, even if dangling |
 | Move | Returns items to their original folders | Moves them back to the destination names |
+| Move to Trash | Returns the items that reached Trash to their original folders | Moves them to Trash again |
 
 A fully completed batch rename or move selection is one action. Text fields keep their own text undo.
 
 ## Mounted network folders
 
-Copies from or to SFTP, SMB and WebDAV folders can be undone. So can moves inside one mounted SFTP server and account. Other remote moves, partial jobs, retries and Trash have no undo. See [network folders](/luciole/network/).
+Copies from or to SFTP, SMB and WebDAV folders can be undone. So can moves inside one mounted SFTP server and account. Other remote moves, retries and partial jobs have no undo. See [network folders](/luciole/network/).
 
 ## When undo is refused
 
@@ -30,6 +31,8 @@ Undo checks everything before it changes anything. It is refused when:
 - a new folder is no longer empty
 - another item occupies a name the undo must restore (move it aside and retry)
 - a copy's source is unavailable for redo (the problem is reported and you can retry)
+
+If undoing a move to Trash stops partway, the restored items stay and Undo again restores the rest. Emptying Trash from another application, or changing an item there, ends its undo.
 
 Merely reading a file does not count as a change. An undone folder merge removes only the items that were transferred; existing folders and other files stay.
 
@@ -46,4 +49,4 @@ Merely reading a file does not count as a change. An undone folder merge removes
 
 If a job completes with history too large to track, you get the result without an undo entry. Files that were already changed stay changed when an undo is interrupted. Check the report in [File Operations](/luciole/file-operations/#file-operations-popover).
 
-Trash moves, permanent deletion and external archive extraction have no undo. See [trash](/luciole/trash/).
+Permanent deletion, restoring from Trash and external archive extraction have no undo. See [trash](/luciole/trash/).
