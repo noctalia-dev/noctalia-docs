@@ -15,6 +15,8 @@ Local files and folders can also be copied or moved onto a phone, and items move
 
 When copying or moving to removable storage or mounted network shares, progress follows the destination's writeback rather than racing ahead into the page cache. On removable storage, File Operations also shows **Writing to device…** while the filesystem finishes writing. Wait for completion before ejecting the drive. If writing fails after a file appears in the destination, the report marks the transfer partial and lists any retained replacement.
 
+A move between separate mount points can require copying and then removing the original, even when both folders are on the same drive. This includes separate bind mounts of folders on NTFS-3G. Luciole finishes writing the destination before removing the copied sources.
+
 To copy paths as text, use **Copy Location**: **Path** (`Ctrl+Alt+C`) or **URI** (`Ctrl+Alt+U`). Several items are separated by newlines. To change these shortcuts, see [keybinds](/luciole/keybinds/).
 
 ## Administrator access

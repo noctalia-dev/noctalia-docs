@@ -62,6 +62,8 @@ Phones, players and cameras over MTP or PTP take their icon from udev's `ID_MEDI
 
 A partition or share mounted through fstab is listed only when it is mounted under your home folder, directly in `/media`, or under `/media/<user>` or `/run/media/<user>`. Add `x-gvfs-show` to its fstab options to list one mounted elsewhere, such as `/mnt/data`, or `x-gvfs-hide` to leave one out. `x-gvfs-name=Data%20Disk` sets its sidebar name.
 
+If your user folders are bind mounts from a drive mounted elsewhere, add `x-gvfs-show` to that drive's base mount to show the drive itself. On NixOS, add it to the base mount's `fileSystems."/mnt/data".options`; the bind-mounted user folders remain hidden as duplicate drive rows.
+
 ```text
 UUID=1234-abcd  /mnt/data  ext4  defaults,x-gvfs-show,x-gvfs-name=Data%20Disk  0 2
 ```
