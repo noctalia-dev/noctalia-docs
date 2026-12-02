@@ -40,7 +40,7 @@ List headers sort by their column. Grid uses the toolbar's **Sort** menu, and th
 
 Shown hidden items sort among visible ones by default. **Hidden Last**, in the **Sort** menu and Settings, puts them after the visible ones; **Folders First** then applies within each group.
 
-**Size** orders folders by the size of everything inside them, in every view. Luciole counts it in the background on local drives while **Calculate Folder Sizes** is on, and a folder still being counted sorts after the others until its size is known. Network folders and links to folders are not counted.
+**Size** orders folders by the size of everything inside them, in every view. Luciole counts it in the background on local drives while **Calculate Folder Sizes** is on, and a folder still being counted sorts after the others until its size is known. Network folders and links to folders are not counted. With the setting off, folders are ordered by name instead. **Items** orders folders by how many items they hold; files have no count and come after the folders in both directions.
 
 ## Group items
 
@@ -54,9 +54,11 @@ Expanded list folders keep their children in the parent's group. Columns view an
 
 ## Choose list columns
 
-**Settings → List Columns** controls which columns show and their order. Extra columns include accessed and created time, owner, group, permissions and location. Missing metadata shows as unavailable.
+**Settings → List Columns** controls which columns show and their order. Extra columns include accessed and created time, owner, group, permissions, location and items. Missing metadata shows as unavailable.
 
 Folders show their recursive size in the **Size** column, computed in the background for visible rows. The cell stays blank until the calculation finishes, and `≥` marks a partial result. Network folders stay blank. **Calculate Folder Sizes** in Settings turns this off. **Folder Size Limit**, below it, sets how many items are counted per folder, here and in the preview; larger folders show a partial size. **No Limit** always gives the exact size but costs more CPU on very large folders.
+
+The **Items** column shows how many items each folder directly holds, counting what opening the folder would list: hidden and backup files count only while they are shown. Luciole reads only the names inside each folder, so counts are quick and fill in apart from sizes, whether or not **Calculate Folder Sizes** is on. Files, links to folders and network folders leave the cell blank.
 
 :::note
 In large folders, names can appear before details. **Reading…** means a value is still loading; **Unknown** means it could not be read.
