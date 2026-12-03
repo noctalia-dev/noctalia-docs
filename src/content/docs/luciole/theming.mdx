@@ -1,0 +1,165 @@
+---
+title: Theming
+---
+
+Change the color scheme, background opacity and corner roundness in **Settings → Appearance → Theme**. Changes apply to open windows immediately. Menus and dialogs stay opaque when you lower the window's background opacity.
+
+## Choose a color scheme
+
+**Color Scheme** selects which palette Luciole uses:
+
+| Setting | Table in `colors.toml` | Without that table |
+| --- | --- | --- |
+| **Automatic** (`"auto"`) | `[colors]` | Built-in dark when the file is absent |
+| **Dark** (`"dark"`) | `[dark]` | Built-in dark |
+| **Light** (`"light"`) | `[light]` | Built-in light |
+
+Automatic uses the palette in `[colors]`. Dark and Light select their own variants. For a declarative setup, set [`browser.color_scheme`](/luciole/configuration/#browser-preferences) in `config.toml`.
+
+## Write your own palette
+
+Luciole reads its colors from `$XDG_CONFIG_HOME/luciole/colors.toml`, normally `~/.config/luciole/colors.toml`. Create the `luciole` folder if it does not exist, then save your palette as `colors.toml` inside it. Keep this file separate from `config.toml`, which holds preferences rather than colors. If a theme generator manages your palette file, configure that generator or stop it from overwriting your manual edits.
+
+### Complete colors.toml example
+
+Copy this complete file to `~/.config/luciole/colors.toml` and edit the colors you want to change. It includes all 28 supported roles in each table, using Luciole's built-in dark palette for Automatic and Dark, and its built-in light palette for Light.
+
+```toml
+# Automatic
+[colors]
+primary = "#bec2ff"
+on_primary = "#1c247e"
+primary_container = "#5058b1"
+on_primary_container = "#d8d9ff"
+
+secondary = "#c1c3ed"
+on_secondary = "#2b2e4f"
+secondary_container = "#414467"
+on_secondary_container = "#b0b2db"
+
+tertiary = "#ffaaf4"
+on_tertiary = "#560f56"
+tertiary_container = "#8f448a"
+on_tertiary_container = "#ffcdf5"
+
+error = "#ffb4ab"
+on_error = "#690005"
+error_container = "#93000a"
+on_error_container = "#ffdad6"
+
+surface = "#131319"
+surface_container_low = "#1b1b21"
+surface_container = "#1f1f25"
+surface_container_high = "#292930"
+surface_container_highest = "#34343a"
+on_surface = "#e4e1e9"
+on_surface_variant = "#c6c5d3"
+
+outline_variant = "#464652"
+hover = "#ffaaf4"
+on_hover = "#560f56"
+shadow = "#000000"
+scrim = "#000000"
+
+# Dark
+[dark]
+primary = "#bec2ff"
+on_primary = "#1c247e"
+primary_container = "#5058b1"
+on_primary_container = "#d8d9ff"
+
+secondary = "#c1c3ed"
+on_secondary = "#2b2e4f"
+secondary_container = "#414467"
+on_secondary_container = "#b0b2db"
+
+tertiary = "#ffaaf4"
+on_tertiary = "#560f56"
+tertiary_container = "#8f448a"
+on_tertiary_container = "#ffcdf5"
+
+error = "#ffb4ab"
+on_error = "#690005"
+error_container = "#93000a"
+on_error_container = "#ffdad6"
+
+surface = "#131319"
+surface_container_low = "#1b1b21"
+surface_container = "#1f1f25"
+surface_container_high = "#292930"
+surface_container_highest = "#34343a"
+on_surface = "#e4e1e9"
+on_surface_variant = "#c6c5d3"
+
+outline_variant = "#464652"
+hover = "#ffaaf4"
+on_hover = "#560f56"
+shadow = "#000000"
+scrim = "#000000"
+
+# Light
+[light]
+primary = "#373f97"
+on_primary = "#ffffff"
+primary_container = "#5058b1"
+on_primary_container = "#d8d9ff"
+
+secondary = "#595c80"
+on_secondary = "#ffffff"
+secondary_container = "#d2d4fe"
+on_secondary_container = "#585a7f"
+
+tertiary = "#732b70"
+on_tertiary = "#ffffff"
+tertiary_container = "#8f448a"
+on_tertiary_container = "#ffcdf5"
+
+error = "#ba1a1a"
+on_error = "#ffffff"
+error_container = "#ffdad6"
+on_error_container = "#93000a"
+
+surface = "#fbf8ff"
+surface_container_low = "#f5f2fb"
+surface_container = "#efecf5"
+surface_container_high = "#eae7ef"
+surface_container_highest = "#e4e1e9"
+on_surface = "#1b1b21"
+on_surface_variant = "#464652"
+
+outline_variant = "#c6c5d3"
+hover = "#732b70"
+on_hover = "#ffffff"
+shadow = "#000000"
+scrim = "#000000"
+```
+
+Tables are independent: `[dark]` and `[light]` do not inherit values from `[colors]`. Within the selected table, omitted colors use that scheme's built-in defaults. Automatic requires `[colors]` when the file exists; a file with only `[dark]` and `[light]` works with the explicit Dark and Light settings.
+
+Values are quoted hex colors such as `"#1e1e2e"` or `"#1e1e2eff"`; the optional final two digits are alpha. Available keys:
+
+| Purpose | Keys |
+| --- | --- |
+| Primary accent | `primary`, `on_primary`, `primary_container`, `on_primary_container` |
+| Secondary accent | `secondary`, `on_secondary`, `secondary_container`, `on_secondary_container` |
+| Tertiary accent | `tertiary`, `on_tertiary`, `tertiary_container`, `on_tertiary_container` |
+| Errors | `error`, `on_error`, `error_container`, `on_error_container` |
+| Backgrounds | `surface`, `surface_container_low`, `surface_container`, `surface_container_high`, `surface_container_highest` |
+| Text | `on_surface`, `on_surface_variant` |
+| Borders and separators | `outline_variant` |
+| Hover | `hover`, `on_hover` |
+| Shadows and overlays | `shadow`, `scrim` |
+
+Pair each background or accent with a readable `on_` color. Save the file to apply your changes live. Invalid TOML or color values are logged and leave the last working palette in place. Removing the file restores the built-in palette for your chosen scheme. The `luciole config validate` command checks preferences in `config.toml`, not palette files.
+
+## Icon theme
+
+File and folder icons follow the desktop icon theme. Switching themes or editing the active theme's SVG or PNG files refreshes icons automatically. Without desktop settings support, Luciole uses the theme named in GTK `settings.ini`.
+
+Luciole picks the theme's drawing for the displayed size, including display scaling, so zooming can change an icon's detail as well as its size.
+
+Themes that declare `FollowsColorScheme=true` in their `index.theme` (Breeze, Tela, Colloid and others) draw recolorable parts with the `colors.toml` palette: folders take the primary color and monochrome icons the text color. Other themes keep their own colors.
+
+## Fonts
+
+Text follows the system font: family and size come from GNOME's `font-name` setting, or `gtk-font-name` in `~/.config/gtk-3.0/settings.ini` (then `gtk-4.0`). Without either, Luciole uses `sans-serif` at 14 px. Large Text (`text-scaling-factor`) multiplies the size, and open windows update live. Icons keep their size.
