@@ -81,7 +81,7 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom, sorti
 | `always_show_tab_bar` | `true` | Keep the tab bar visible with a single tab |
 | `center_tabs` | `false` | Group tabs in the middle of the tab bar instead of at its leading edge |
 | `always_show_status_bar` | `false` | Keep the status bar visible when idle, showing item count and free space |
-| `compact_menus` | `true` | Reduce context menu row height and padding without shrinking text |
+| `compact_menus` | `true` | Use shorter context menu rows with caption-size text; disabling adds padding and uses body-size text |
 | `context_menu_icons` | `true` | Show action icons at the start of context menu rows; disabling removes the icon column only |
 | `show_close_buttons` | `true` | Show close buttons on tabs, dialogs, panes, the preview and archives. Window controls, `Escape` and Close/Cancel still work when hidden |
 | `show_sidebar_button` | `true` | Show the sidebar button in the toolbar; the main menu and its shortcut still toggle the sidebar |
@@ -185,7 +185,7 @@ Luciole shows its text in the language named by `LC_ALL`, `LC_MESSAGES` or `LANG
 - **Thumbnails:** the shared `$XDG_CACHE_HOME/thumbnails/` cache, default `~/.cache/thumbnails/`.
 - **Custom actions:** the [scripts directory](/luciole/scripts/).
 - **Recent files:** the shared `$XDG_DATA_HOME/recently-used.xbel`, default `~/.local/share/recently-used.xbel`. Luciole adds opened files and edits it when you remove or clear items. See [Recent](/luciole/recent/).
-- **Palette:** an optional `colors.toml` beside the settings files, written by Noctalia's [Luciole template](https://docs.noctalia.dev/noctalia/templates/official/luciole/). See [Packaging](https://github.com/noctalia-dev/luciole/blob/main/PACKAGING.md#configuration-and-writable-data) for ownership and installation.
+- **Palette:** an optional `colors.toml` beside the settings files, written by Noctalia's template or by hand. See [Theming](/luciole/theming/) for setup and [Packaging](https://github.com/noctalia-dev/luciole/blob/main/PACKAGING.md#configuration-and-writable-data) for ownership and installation.
 
 Pinned folders are shared with GTK applications and file dialogs, and Luciole refuses to edit a read-only or symlinked bookmarks file.
 

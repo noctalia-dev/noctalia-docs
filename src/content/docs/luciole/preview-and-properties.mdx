@@ -28,7 +28,7 @@ Luciole reuses valid shared thumbnails first, then tries its built-in providers 
 
 ## Preview text and desktop entries
 
-Readable local UTF-8 text formats, including YAML and desktop-entry contents, have text previews. Desktop entries also show their localized application or link name and description in the preview and in Properties.
+Readable local UTF-8 text formats, including YAML and desktop-entry contents, have text previews. With `bat` on `PATH`, recognized languages use the active Luciole palette in both previews. Desktop entries also show their localized application or link name and description in the preview and in Properties.
 
 ## Check file types
 

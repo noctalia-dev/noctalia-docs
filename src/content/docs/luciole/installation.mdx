@@ -287,7 +287,10 @@ Missing helpers leave ordinary local browsing available. [PACKAGING.md](https://
 | Image formats | Installed GdkPixbuf image loaders (Glycin loaders when GdkPixbuf is built with Glycin) |
 | Video and audio thumbnails and metadata | FFmpeg |
 | PDF thumbnails and metadata | Poppler utilities |
+| Syntax highlighting in text previews | `bat` |
 | [Installed `.thumbnailer` helpers](/luciole/preview-and-properties/#use-custom-thumbnailers) | Bubblewrap (`bwrap`) and the helper for each format |
 | Encrypted 7z archives | A system 7-Zip executable |
 | Terminal actions | `xdg-terminal-exec` and a suitable terminal |
 | Trash and mounted network locations | GIO/GVfs services |
+
+On distributions where the executable is named `batcat`, use a `bat` symlink on `PATH` as described in the [bat installation guide](https://github.com/sharkdp/bat#on-ubuntu-using-apt).
