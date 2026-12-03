@@ -13,7 +13,13 @@ Prefer a distribution package when one exists. Otherwise [build from source](/lu
 
 ## Arch Linux
 
-[`luciole-git`](https://aur.archlinux.org/packages/luciole-git) is available in the AUR and builds the latest development version. Install it with an AUR helper such as `paru` or `yay`:
+Install the stable release with `pacman`:
+
+```sh
+sudo pacman -S luciole
+```
+
+To build the latest commit, install [`luciole-git`](https://aur.archlinux.org/packages/luciole-git) from the AUR with `paru` or `yay` or a AUR helper of your choice:
 
 ```sh
 paru -S luciole-git
@@ -275,22 +281,22 @@ The third-party channel [`midnight`](https://codeberg.org/stampede/midnight) pro
 Run `guix pull --select=midnight`. The `luciole` package is then available for your configuration or for `guix shell`, which tries it without adding it permanently.
 
 :::caution
-Add `gvfs-service-type` to the services of your *system* configuration. Trash and remote folders (`sftp://`, `ssh://`, `smb://`, WebDAV) need it, and the package alone does not enable it.
+Add `gvfs-service-type` to the services of your _system_ configuration. Trash and remote folders (`sftp://`, `ssh://`, `smb://`, WebDAV) need it, and the package alone does not enable it.
 :::
 
 ## Optional features
 
 Missing helpers leave ordinary local browsing available. [PACKAGING.md](https://github.com/noctalia-dev/luciole/blob/main/PACKAGING.md#runtime-integration-and-helpers) lists the full requirements.
 
-| Feature | Needs |
-|---|---|
-| Image formats | Installed GdkPixbuf image loaders (Glycin loaders when GdkPixbuf is built with Glycin) |
-| Video and audio thumbnails and metadata | FFmpeg |
-| PDF thumbnails and metadata | Poppler utilities |
-| Syntax highlighting in text previews | `bat` |
-| [Installed `.thumbnailer` helpers](/luciole/preview-and-properties/#use-custom-thumbnailers) | Bubblewrap (`bwrap`) and the helper for each format |
-| Encrypted 7z archives | A system 7-Zip executable |
-| Terminal actions | `xdg-terminal-exec` and a suitable terminal |
-| Trash and mounted network locations | GIO/GVfs services |
+| Feature                                                                               | Needs                                                                                  |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Image formats                                                                         | Installed GdkPixbuf image loaders (Glycin loaders when GdkPixbuf is built with Glycin) |
+| Video and audio thumbnails and metadata                                               | FFmpeg                                                                                 |
+| PDF thumbnails and metadata                                                           | Poppler utilities                                                                      |
+| Syntax highlighting in text previews                                                  | `bat`                                                                                  |
+| [Installed `.thumbnailer` helpers](/luciole/preview-and-properties/#use-custom-thumbnailers) | Bubblewrap (`bwrap`) and the helper for each format                                    |
+| Encrypted 7z archives                                                                 | A system 7-Zip executable                                                              |
+| Terminal actions                                                                      | `xdg-terminal-exec` and a suitable terminal                                            |
+| Trash and mounted network locations                                                   | GIO/GVfs services                                                                      |
 
 On distributions where the executable is named `batcat`, use a `bat` symlink on `PATH` as described in the [bat installation guide](https://github.com/sharkdp/bat#on-ubuntu-using-apt).
