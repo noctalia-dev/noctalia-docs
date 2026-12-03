@@ -79,26 +79,65 @@ export default defineConfig({
             {
               label: "Getting started",
               items: [
-                { label: "Installation", link: "noctalia/getting-started/installation/" },
+                {
+                  label: "Installation",
+                  link: "noctalia/getting-started/installation/",
+                },
                 { label: "NixOS", link: "noctalia/getting-started/nixos/" },
-                { label: "Running Noctalia", link: "noctalia/getting-started/running-the-shell/" },
+                {
+                  label: "Running Noctalia",
+                  link: "noctalia/getting-started/running-the-shell/",
+                },
                 { label: "FAQ", link: "noctalia/getting-started/faq/" },
-                { label: "Uninstall", link: "noctalia/getting-started/uninstall/" },
-                { label: "Compositor Settings", items: [{ autogenerate: { directory: "noctalia/compositor-settings" } }] },
-                { label: "Keybinds & IPC", items: [{ autogenerate: { directory: "noctalia/ipc" } }] },
+                {
+                  label: "Uninstall",
+                  link: "noctalia/getting-started/uninstall/",
+                },
+                {
+                  label: "Compositor Settings",
+                  items: [
+                    {
+                      autogenerate: {
+                        directory: "noctalia/compositor-settings",
+                      },
+                    },
+                  ],
+                },
+                {
+                  label: "Keybinds & IPC",
+                  items: [{ autogenerate: { directory: "noctalia/ipc" } }],
+                },
               ],
             },
             {
               label: "Configuration",
               items: [
-                { label: "How configuration works", link: "noctalia/configuration/" },
+                {
+                  label: "How configuration works",
+                  link: "noctalia/configuration/",
+                },
                 { label: "Shell", link: "noctalia/configuration/shell/" },
-                { label: "General settings", link: "noctalia/configuration/general/" },
-                { label: "Look and feel", link: "noctalia/configuration/appearance/" },
+                {
+                  label: "General settings",
+                  link: "noctalia/configuration/general/",
+                },
+                {
+                  label: "Look and feel",
+                  link: "noctalia/configuration/appearance/",
+                },
                 { label: "Panels", link: "noctalia/configuration/panels/" },
-                { label: "Shell keybinds", link: "noctalia/configuration/keybinds/" },
-                { label: "Date format tokens", link: "noctalia/configuration/date-format-tokens/" },
-                { label: "Secret Service & keyrings", link: "noctalia/configuration/secret-service/" },
+                {
+                  label: "Shell keybinds",
+                  link: "noctalia/configuration/keybinds/",
+                },
+                {
+                  label: "Date format tokens",
+                  link: "noctalia/configuration/date-format-tokens/",
+                },
+                {
+                  label: "Secret Service & keyrings",
+                  link: "noctalia/configuration/secret-service/",
+                },
               ],
             },
             {
@@ -109,7 +148,9 @@ export default defineConfig({
                 {
                   label: "Widgets",
                   collapsed: true,
-                  items: [{ autogenerate: { directory: "noctalia/bar/widgets" } }],
+                  items: [
+                    { autogenerate: { directory: "noctalia/bar/widgets" } },
+                  ],
                 },
               ],
             },
@@ -123,7 +164,9 @@ export default defineConfig({
             },
             {
               label: "Control Center",
-              items: [{ autogenerate: { directory: "noctalia/control-center" } }],
+              items: [
+                { autogenerate: { directory: "noctalia/control-center" } },
+              ],
             },
             {
               label: "Desktop",
@@ -149,15 +192,39 @@ export default defineConfig({
               label: "Plugins",
               items: [
                 { label: "Using Plugins", link: "noctalia/plugins/" },
-                { label: "Official Plugins", link: "noctalia/plugins/official-plugins/" },
-                { label: "Plugin Development", items: [{ autogenerate: { directory: "noctalia/plugins/development" } }] },
+                {
+                  label: "Official Plugins",
+                  link: "noctalia/plugins/official-plugins/",
+                },
+                {
+                  label: "Plugin Development",
+                  items: [
+                    {
+                      autogenerate: {
+                        directory: "noctalia/plugins/development",
+                      },
+                    },
+                  ],
+                },
               ],
             },
             {
               label: "Templates",
               items: [
-                { label: "Official Templates", items: [{ autogenerate: { directory: "noctalia/templates/official" } }] },
-                { label: "Community Templates", link: "https://github.com/noctalia-dev/community-templates" },
+                {
+                  label: "Official Templates",
+                  items: [
+                    {
+                      autogenerate: {
+                        directory: "noctalia/templates/official",
+                      },
+                    },
+                  ],
+                },
+                {
+                  label: "Community Templates",
+                  link: "https://github.com/noctalia-dev/community-templates",
+                },
               ],
             },
           ],
@@ -167,7 +234,10 @@ export default defineConfig({
           items: [
             { label: "Overview", link: "greeter/" },
             { label: "Installation", link: "greeter/installation/" },
-            { label: "Building from source", link: "greeter/building-from-source/" },
+            {
+              label: "Building from source",
+              link: "greeter/building-from-source/",
+            },
             { label: "Configuration", link: "greeter/configuration/" },
             { label: "Sync with Noctalia", link: "greeter/sync/" },
             { label: "Displays", link: "greeter/displays/" },
@@ -200,10 +270,16 @@ export default defineConfig({
             {
               label: "Windows and workspaces",
               items: [
-                { label: "Window sizing and states", link: "umbriel/window-states/" },
+                {
+                  label: "Window sizing and states",
+                  link: "umbriel/window-states/",
+                },
                 { label: "Tab groups", link: "umbriel/tab-groups/" },
                 { label: "Workspaces", link: "umbriel/workspaces/" },
-                { label: "Workspaces overview", link: "umbriel/workspaces-overview/" },
+                {
+                  label: "Workspaces overview",
+                  link: "umbriel/workspaces-overview/",
+                },
                 { label: "Scratchpads", link: "umbriel/scratchpads/" },
               ],
             },
@@ -211,9 +287,15 @@ export default defineConfig({
               label: "Displays and input",
               items: [
                 { label: "Outputs", link: "umbriel/outputs/" },
-                { label: "HDR, VRR, and tearing", link: "umbriel/display-features/" },
+                {
+                  label: "HDR, VRR, and tearing",
+                  link: "umbriel/display-features/",
+                },
                 { label: "Input devices", link: "umbriel/input/" },
-                { label: "Pointer and focus", link: "umbriel/pointer-and-focus/" },
+                {
+                  label: "Pointer and focus",
+                  link: "umbriel/pointer-and-focus/",
+                },
                 { label: "Keybinds", link: "umbriel/keybinds/" },
                 { label: "Game streaming", link: "umbriel/streaming/" },
               ],
@@ -233,7 +315,10 @@ export default defineConfig({
               items: [
                 { label: "Overview", link: "umbriel/window-rules/" },
                 { label: "Placement", link: "umbriel/window-rules-placement/" },
-                { label: "Appearance", link: "umbriel/window-rules-appearance/" },
+                {
+                  label: "Appearance",
+                  link: "umbriel/window-rules-appearance/",
+                },
                 { label: "Behavior", link: "umbriel/window-rules-behavior/" },
               ],
             },
@@ -267,9 +352,15 @@ export default defineConfig({
               items: [
                 { label: "Navigation", link: "luciole/navigation/" },
                 { label: "Views", link: "luciole/views/" },
-                { label: "Tabs and split view", link: "luciole/tabs-and-windows/" },
+                {
+                  label: "Tabs and split view",
+                  link: "luciole/tabs-and-windows/",
+                },
                 { label: "Sidebar and drives", link: "luciole/sidebar/" },
-                { label: "Preview and Properties", link: "luciole/preview-and-properties/" },
+                {
+                  label: "Preview and Properties",
+                  link: "luciole/preview-and-properties/",
+                },
               ],
             },
             {
@@ -291,7 +382,11 @@ export default defineConfig({
               label: "Customize",
               items: [
                 { label: "Settings", link: "luciole/settings/" },
-                { label: "Configuration reference", link: "luciole/configuration/" },
+                { label: "Theming", link: "luciole/theming/" },
+                {
+                  label: "Configuration reference",
+                  link: "luciole/configuration/",
+                },
                 { label: "Keyboard shortcuts", link: "luciole/keybinds/" },
               ],
             },
