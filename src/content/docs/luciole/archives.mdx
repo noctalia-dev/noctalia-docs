@@ -28,7 +28,7 @@ Other members open in their associated application. Large members and nested arc
 
 ## Extract
 
-Select one or more supported native archives and choose **Extract Here** or **Extract To**. **Extract Here** creates a separate folder beside each archive. For one archive, **Extract To** chooses its new output-folder path. For multiple archives, it chooses an existing parent folder and creates a separate output folder for each archive inside it. Matching archive names get numbered folders, such as `photos` and `photos (1)`.
+Select one or more supported native archives and choose **Extract Here** or **Extract To**. **Extract Here** creates a separate folder beside each archive. For one archive, **Extract To** chooses its new output-folder path. For multiple archives, it chooses an existing parent folder and creates a separate output folder for each archive inside it. The folder takes the archive's name without its suffix. If a file or another archive in the batch already uses that name, the folder is numbered, such as `photos (1)`.
 
 A batch runs in selection order and appears as one job in **File Operations**, with progress and a result for each archive. Passwords are requested separately when needed. If one archive fails, the remaining archives are still attempted. Cancel stops the current archive and the remaining queue; completed extractions stay in place.
 
