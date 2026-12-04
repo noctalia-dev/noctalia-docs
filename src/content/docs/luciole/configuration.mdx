@@ -71,6 +71,8 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom, sorti
 | `miller_icon_size` | `0` | Columns view icon size: `0` uses the density's size (`20` compact, `28` comfortable); otherwise the values of `list_icon_size` |
 | `density` | `"compact"` | `"compact"`, `"comfortable"` |
 | `filename_truncation` | `"middle"` | `"middle"` keeps both ends of long names; `"end"` keeps the beginning. Grid keeps two-line wrapping |
+| `date_format` | `"iso"` | `"iso"` (`2026-12-03 19:34`), `"friendly"` (`Today, 05:05`, `Yesterday, 19:34`, `Nov 10, 07:15`, `Aug 9, 2025`), or `"relative"` (`5 minutes ago`, `Yesterday`, `3 weeks ago`) in file lists, Grid captions and archives. Tooltips, Properties, Preview and transfer conflict dialogs keep exact dates |
+| `time_format` | `"24h"` | `"24h"` (`19:34`) or `"12h"` (`7:34 PM`) clock for file timestamps across views, tooltips, Properties, Preview and conflict dialogs |
 | `show_size_caption` | `false` | Size caption in Grid view |
 | `show_type_caption` | `false` | Type caption in Grid view |
 | `show_modified_caption` | `false` | Modified-time caption in Grid view |
