@@ -106,6 +106,28 @@ sudo apt install luciole
 
 The repository provides `amd64` and `arm64` packages only. For Trash and network locations, install `gvfs` and the backends you need, such as `gvfs-backends`.
 
+## Void Linux
+
+Luciole is provided by the third-party repository [`UniversalRepository`](https://universalrepo.pages.dev).
+
+### Install repository
+
+```sh
+echo 'repository=https://universalrepo.pages.dev/void' | sudo tee /etc/xbps.d/10-universalrepository.conf
+```
+
+### Sync and import the signing key
+
+```sh
+sudo xbps-install -S
+```
+
+### Install Luciole
+
+```sh
+sudo xbps-install -S luciole
+```
+
 ## NixOS
 
 The flake provides a package, NixOS, Home Manager and hjem modules, and a pinned development environment for `x86_64-linux` and `aarch64-linux`. Enable the `nix-command` and `flakes` experimental features before using the commands below.
