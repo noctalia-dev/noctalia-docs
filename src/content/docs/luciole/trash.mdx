@@ -10,7 +10,9 @@ Press `Delete` or choose **Move to Trash** to send the selected native items to 
 
 To find what takes up space before cleaning up, use [Disk Usage](/luciole/disk-usage/).
 
-You can also drag native files and folders onto **Trash** in Places, including from another Luciole window. Copy-only drags, `Ctrl` copy, `Alt` action choices, remote files and archive extractions are rejected. A failed move never turns into permanent deletion.
+You can also drag native files and folders onto **Trash** in Places, including from another Luciole window. Copy-only drags, `Ctrl` copy, `Alt` action choices, remote files and archive extractions are rejected.
+
+If the file system reports that Trash is unsupported, Luciole offers to delete the affected items permanently. This always requires confirmation, even when **Confirm Permanent Deletion** is off. **Cancel** leaves them in place. Items already moved to Trash and items with other errors are excluded; permission and I/O errors remain failures. Changed or replaced items are refused during deletion preparation.
 
 :::note
 Trash, restore and Empty Trash need the system's Trash service and a session D-Bus connection. See [troubleshooting](/luciole/troubleshooting/) if they do nothing.
