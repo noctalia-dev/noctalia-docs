@@ -26,6 +26,8 @@ Open a supported archive member to browse its contents inside Luciole. The bread
 
 Other members open in their associated application. Large members and nested archives stream into private temporary storage. Luciole checks available space when the output size is known and reports write failures if space runs out. There is no fixed member-size or member-count quota. Closing the archive view keeps externally opened files available. Temporary files can remain while the tab is available to reopen and are removed when Luciole exits. If another file operation is still finishing, Luciole says so instead of opening.
 
+Luciole also registers itself for archive types, so you can choose it as the default application for archives, for example to open ones downloaded in a chat app. `luciole path/to/archive.zip` does the same from a terminal: Luciole opens the archive's folder and browses the archive there.
+
 ## Extract
 
 Select one or more supported native archives and choose **Extract Here** or **Extract To**. **Extract Here** creates a separate folder beside each archive. For one archive, **Extract To** chooses its new output-folder path. For multiple archives, it chooses an existing parent folder and creates a separate output folder for each archive inside it. The folder takes the archive's name without its suffix. If a file or another archive in the batch already uses that name, the folder is numbered, such as `photos (1)`.
