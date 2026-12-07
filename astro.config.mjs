@@ -291,8 +291,14 @@ export default defineConfig({
                   label: "Configuration",
                   link: "umbriel/workspaces-configuration/",
                 },
-                { label: "Overview", link: "umbriel/workspaces-overview/" },
                 { label: "Scratchpads", link: "umbriel/scratchpads/" },
+              ],
+            },
+            {
+              label: "Overviews",
+              items: [
+                { label: "Workspaces", link: "umbriel/workspaces-overview/" },
+                { label: "Spread", link: "umbriel/spread-overview/" },
               ],
             },
             {
