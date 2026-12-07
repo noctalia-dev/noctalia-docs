@@ -6,13 +6,13 @@ Move files to Trash, restore them, or delete them permanently.
 
 ## Move to Trash
 
-Press `Delete` or choose **Move to Trash** to send the selected native items to Trash. This also works on search results from different folders: only the selected items move, and the search stays active.
+Press `Delete` or choose **Move to Trash** to send the selected native items to Trash when Trash is available. This also works on search results from different folders: only the selected items move, and the search stays active.
 
 To find what takes up space before cleaning up, use [Disk Usage](/luciole/disk-usage/).
 
 You can also drag native files and folders onto **Trash** in Places, including from another Luciole window. Copy-only drags, `Ctrl` copy, `Alt` action choices, remote files and archive extractions are rejected.
 
-If the file system reports that Trash is unsupported, Luciole offers to delete the affected items permanently. This always requires confirmation, even when **Confirm Permanent Deletion** is off. **Cancel** leaves them in place. Items already moved to Trash and items with other errors are excluded; permission and I/O errors remain failures. Changed or replaced items are refused during deletion preparation.
+When Trash is known to be unavailable for the selection, the context menu offers **Delete Permanently** instead and `Delete` opens its confirmation. If a Trash attempt reports that Trash is unsupported, Luciole offers to delete only the affected items permanently. This always requires confirmation, even when **Confirm Permanent Deletion** is off. **Cancel** leaves them in place. Items already moved to Trash and items with other errors are excluded; permission and I/O errors remain failures. Changed or replaced items are refused during deletion preparation.
 
 :::note
 Trash, restore and Empty Trash need the system's Trash service and a session D-Bus connection. See [troubleshooting](/luciole/troubleshooting/) if they do nothing.
@@ -38,11 +38,11 @@ File Operations reports the move and asks about existing names. For folders you 
 
 ## Delete permanently
 
-`Shift+Delete` removes the selected native items for good, including folder contents. Symbolic links are removed without touching their targets.
+`Shift+Delete` removes selected supported filesystem items for good, including folder contents. With no usable Trash, `Delete` does the same. Symbolic links are removed without touching their targets. Direct MTP/PTP devices and supported SFTP, SMB and WebDAV locations can delete items when the provider permits it and supplies sufficient identification or revision information. Device storage roots and server share roots are protected.
 
 An empty native folder can be deleted even when its permissions are `0000`, provided its parent permits removal. The same applies to a regular file without read or write permission. Nonempty folders need the access required to enter them and remove their contents. Deletion does not change permissions.
 
-By default it asks first. The dialog opens with **Cancel** focused, so `Enter` cancels and `Escape` closes it. `Tab` and `Shift+Tab` cycle the controls, `Left` and `Right` switch between **Cancel** and **Delete**, and **Delete** activates once preparation finishes. Turn off **Settings → General → Confirm Permanent Deletion** to delete at once, including items already in Trash.
+By default it asks first. The dialog opens with **Cancel** focused, so `Enter` cancels and `Escape` closes it. `Tab` and `Shift+Tab` cycle the controls, `Left` and `Right` switch between **Cancel** and **Delete**, and **Delete** activates once preparation finishes. Turn off **Settings → General → Confirm Permanent Deletion** to delete at once when Trash is available, including ordinary selected items already in Trash. Empty Trash, administrator items and selections for which Trash is unavailable always ask first. A provider can refuse deletion or disconnect during work; completed deletions remain permanent and File Operations reports failures or unconfirmed partial results.
 
 :::caution
 Permanent deletion bypasses Trash and cannot be undone.
