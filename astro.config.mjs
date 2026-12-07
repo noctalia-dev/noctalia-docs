@@ -268,18 +268,30 @@ export default defineConfig({
               ],
             },
             {
-              label: "Windows and workspaces",
+              label: "Windows",
               items: [
                 {
                   label: "Window sizing and states",
                   link: "umbriel/window-states/",
                 },
                 { label: "Tab groups", link: "umbriel/tab-groups/" },
-                { label: "Workspaces", link: "umbriel/workspaces/" },
+              ],
+            },
+            {
+              label: "Workspaces",
+              items: [
+                { label: "Choosing a setup", link: "umbriel/workspaces/" },
+                { label: "Setups", link: "umbriel/workspaces-setups/" },
+                { label: "Switching", link: "umbriel/workspaces-switching/" },
                 {
-                  label: "Workspaces overview",
-                  link: "umbriel/workspaces-overview/",
+                  label: "Moving between monitors",
+                  link: "umbriel/workspaces-moving/",
                 },
+                {
+                  label: "Configuration",
+                  link: "umbriel/workspaces-configuration/",
+                },
+                { label: "Overview", link: "umbriel/workspaces-overview/" },
                 { label: "Scratchpads", link: "umbriel/scratchpads/" },
               ],
             },
