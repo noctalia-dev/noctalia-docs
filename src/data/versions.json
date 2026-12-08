@@ -9,14 +9,24 @@
     "isLatest": false
   },
   {
+    "version": "5.7.0",
+    "tag": "v5.7.0",
+    "label": "v5.7.0 (Latest)",
+    "path": "/noctalia/v5.7.0/",
+    "releaseDate": "2026-12-08",
+    "commit": "e0a437411",
+    "status": "latest",
+    "isLatest": true
+  },
+  {
     "version": "5.6.0",
     "tag": "v5.6.0",
-    "label": "v5.6.0 (Latest)",
+    "label": "v5.6.0",
     "path": "/noctalia/v5.6.0/",
     "releaseDate": "2026-11-20",
     "commit": "a5444b9a2",
-    "status": "latest",
-    "isLatest": true
+    "status": "archived",
+    "isLatest": false
   },
   {
     "version": "5.5.0",
