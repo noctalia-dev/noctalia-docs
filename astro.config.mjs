@@ -349,6 +349,7 @@ export default defineConfig({
                 { label: "Security", link: "umbriel/security/" },
               ],
             },
+            { label: "X11 applications", link: "umbriel/xwayland/" },
             { label: "Troubleshooting", link: "umbriel/troubleshooting/" },
           ],
         },
