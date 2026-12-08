@@ -128,6 +128,36 @@ sudo xbps-install -S
 sudo xbps-install -S luciole
 ```
 
+## Gentoo
+
+Luciole is provided by the [GURU](https://wiki.gentoo.org/wiki/Project:GURU) repository as [`gui-apps/luciole`](https://codeberg.org/gentoo/guru/src/branch/master/gui-apps/luciole).
+
+### Install repository
+
+```sh
+sudo emerge app-eselect/eselect-repository
+sudo eselect repository enable guru
+sudo emerge --sync guru
+```
+
+### Install Luciole
+
+Accept the `~amd64` keyword, then install the latest release with `emerge`:
+
+```sh
+echo 'gui-apps/luciole ~amd64' | sudo tee /etc/portage/package.accept_keywords/luciole
+sudo emerge gui-apps/luciole
+```
+
+To build the latest commit, accept the live ebuild instead:
+
+```sh
+echo 'gui-apps/luciole **' | sudo tee /etc/portage/package.accept_keywords/luciole
+sudo emerge gui-apps/luciole
+```
+
+Releases are keyworded for `amd64` only. For Trash and network locations, enable the `gnome-base/gvfs` USE flags for the backends you need, such as `samba`. Portage lists the optional helpers after installation; see [optional features](#optional-features).
+
 ## NixOS
 
 The flake provides a package, NixOS, Home Manager and hjem modules, and a pinned development environment for `x86_64-linux` and `aarch64-linux`. Enable the `nix-command` and `flakes` experimental features before using the commands below.
