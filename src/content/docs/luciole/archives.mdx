@@ -26,6 +26,12 @@ Open a supported archive member to browse its contents inside Luciole. The bread
 
 Other members open in their associated application. Large members and nested archives stream into private temporary storage. Luciole checks available space when the output size is known and reports write failures if space runs out. There is no fixed member-size or member-count quota. Closing the archive view keeps externally opened files available. Temporary files can remain while the tab is available to reopen and are removed when Luciole exits. If another file operation is still finishing, Luciole says so instead of opening.
 
+### Drag members out
+
+Select files or folders in the archive, then drag the selection onto a folder or the file view in another Luciole window or a compatible Wayland file manager. You can open a second Luciole window with `Ctrl+N` before browsing the archive. The receiver copies only the selected entries, with their original names and directory contents. Dragging a file out of an archive subfolder copies the file itself, not the parent folders. The archive is never modified.
+
+Luciole prepares the selection in private temporary storage when the receiver requests it. Large selections may take time and need free space in `TMPDIR`. The receiving file manager handles name conflicts and the final copy. Keep Luciole running until the receiving application has finished. Cancelled drags that never reach a destination discard their prepared files; successfully dropped temporary files remain until Luciole exits.
+
 Luciole also registers itself for archive types, so you can choose it as the default application for archives, for example to open ones downloaded in a chat app. `luciole path/to/archive.zip` does the same from a terminal: Luciole opens the archive's folder and browses the archive there.
 
 ## Extract
@@ -44,7 +50,7 @@ For a nested archive, the default extraction destination is beside the original 
 
 Extraction uses a private hidden staging folder beside its destination and checks available space there. A small `/tmp` does not limit the size of the extracted output. Capacity checks are estimates, so write errors are still reported. Archives that are unsafe or unsupported are refused with a message.
 
-Opening archive members, creating archives and provider scratch files still use temporary storage following `TMPDIR`, including private per-user folders configured through pam_tmpdir. Ancestors above the temporary and destination folders can allow search access while hiding directory listings.
+Opening or dragging archive members, creating archives and provider scratch files still use temporary storage following `TMPDIR`, including private per-user folders configured through pam_tmpdir. Ancestors above the temporary and destination folders can allow search access while hiding directory listings.
 
 ## Supported inputs
 
