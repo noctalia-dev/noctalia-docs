@@ -57,13 +57,15 @@ Opening or dragging archive members, creating archives and provider scratch file
 | Input | Notes |
 |---|---|
 | ZIP, TAR, 7z, RAR | Depends on the archive capabilities available on your system |
-| Encrypted 7z | Needs a system 7-Zip executable |
-| Encrypted RAR | Needs a system 7-Zip executable |
+| Encrypted 7z | Needs a system 7-Zip or compatible p7zip executable |
+| Encrypted RAR | Needs a system 7-Zip executable with RAR decoding support |
 | Split ZIP `name.zip.001`, `.002`, ... | Select `.001`, with all contiguous parts beside it |
 | Spanned `.z01` sets | Not supported; split-archive creation is not supported either |
 | `dump.sql.gz` (`.gz`, `.bz2`, `.xz`, `.zst` without `.tar`) | Browses and extracts as one file without the suffix; size is unknown until extracted |
 
 Luciole asks for a password when one is needed and never stores it.
+
+Encrypted archives with control characters in member names can be refused because the command-line archive provider cannot reliably address those names.
 
 :::tip
 Right-click an archive and choose **Open With** to open it in another installed application. Luciole has no preferred external archiver.
