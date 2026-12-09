@@ -65,7 +65,7 @@ Opening or dragging archive members, creating archives and provider scratch file
 
 Luciole asks for a password when one is needed and never stores it.
 
-Encrypted archives with control characters in member names can be refused because the command-line archive provider cannot reliably address those names.
+Member names beginning with `@` or containing wildcard characters are treated literally. Encrypted archives with control characters in member names can still be refused because the command-line archive provider cannot reliably address those names.
 
 :::tip
 Right-click an archive and choose **Open With** to open it in another installed application. Luciole has no preferred external archiver.
