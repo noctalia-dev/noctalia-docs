@@ -21,7 +21,7 @@ Files and folders on supported devices and direct remote locations can also be d
 
 When copying or moving to removable storage or mounted network shares, progress follows the destination's writeback rather than racing ahead into the page cache. On removable storage, File Operations also shows **Writing to device…** while the filesystem finishes writing. Wait for completion before ejecting the drive. If writing fails after a file appears in the destination, the report marks the transfer partial and lists any retained replacement.
 
-A move between separate mount points can require copying and then removing the original, even when both folders are on the same drive. This includes separate bind mounts of folders on NTFS-3G. Luciole finishes writing the destination before removing the copied sources.
+A move between separate mount points can require copying and then removing the original, even when both folders are on the same drive. Luciole finishes writing and rechecks the destination before removing the copied sources. If the copy changed or disappeared, check both locations in the partial transfer report. Recursive removal stops at mounted folders, including bind mounts.
 
 Folder transfers to NTFS-3G and their Undo/Redo check folder contents without treating a change in the filesystem's directory index size as a file edit. Actual changes to copied files or folder contents still invalidate history.
 
@@ -69,6 +69,8 @@ Some applications instead ask Luciole to extract into a local folder. They handl
 ## Resolve name conflicts
 
 When names collide, the dialog offers **Replace**, **Skip** and a numbered new name. Folder copies can merge into existing folders. Apply-to-all choices last for the current job, and retrying failed items is explicit. Cancel stops the remaining work; finished items stay done.
+
+Some mounted filesystems lack the atomic rename operations needed to publish or replace an item safely. Luciole refuses those operations rather than risk overwriting a file another application just created.
 
 :::caution
 **Replace** permanently discards the previous item, including a folder's contents. Undo cannot bring it back.
