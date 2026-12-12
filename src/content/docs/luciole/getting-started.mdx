@@ -18,6 +18,8 @@ Without an argument, Luciole opens Home. Pass one directory path or URI to start
 
 All windows share one Luciole process. Starting `luciole` while it runs opens a new window in that process, which costs far less memory than a separate instance. The process exits when its last window closes.
 
+When you launch Luciole from a desktop menu or dock, Luciole requests focus as soon as the new window appears. This lets the desktop clear its busy pointer. Your compositor decides whether to focus the window.
+
 | Command | Effect |
 |---|---|
 | `luciole --help` | Show command syntax |
