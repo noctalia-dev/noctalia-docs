@@ -22,7 +22,9 @@ Double-click, press `Enter` or choose **Open** on a supported local archive, or 
 - breadcrumbs for folders inside the archive
 - members with sortable **Name**, **Type**, **Size** and **Modified** columns
 
-Open a supported archive member to browse its contents inside Luciole. The breadcrumbs show the archive chain. `Alt+Left` returns to the outer archive with its folder, selection and scroll position restored; Up or `Backspace` at an archive's root also returns to its parent archive.
+Open a supported archive member to browse its contents inside Luciole. The breadcrumbs show the archive chain. Up or `Backspace` at an archive's root returns to its parent archive with its folder, selection and scroll position restored.
+
+The mouse Back and Forward buttons, `Alt+Left` and `Alt+Right` move through the folders you visited in the archive. When there is no earlier folder, Back returns to the outer archive, and at the outermost archive it closes the archive page. Until you navigate elsewhere, Forward reopens it at the same folder.
 
 Other members open in their associated application. Large members and nested archives stream into private temporary storage. Luciole checks available space when the output size is known and reports write failures if space runs out. There is no fixed member-size or member-count quota. Closing the archive view keeps externally opened files available. Temporary files can remain while the tab is available to reopen and are removed when Luciole exits. If another file operation is still finishing, Luciole says so instead of opening.
 
