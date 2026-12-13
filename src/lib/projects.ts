@@ -12,8 +12,6 @@ export interface Project {
   /** Route prefix used to match pages belonging to this project; defaults to `href`. */
   pathPrefix?: string;
   sidebarLabel: string;
-  /** Canonical name used in SEO titles; falls back to `label`. */
-  displayName?: string;
   /** Header FAQ link; only set for projects with an FAQ page. */
   faqHref?: string;
 }

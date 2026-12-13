@@ -5,6 +5,7 @@ import {
   noctaliaVersionFromPath,
   projectFromPath,
 } from '../lib/projects';
+import { seoTitle as buildSeoTitle } from '../lib/seo-title.mjs';
 
 const { head, sidebar } = Astro.locals.starlightRoute;
 const pathname = Astro.url.pathname;
@@ -15,7 +16,6 @@ const pagefindVersion = isNoctalia ? (activeVersionTag ?? 'main') : 'latest';
 const isDefaultSearchTarget =
   !isNoctalia ||
   (LATEST_NOCTALIA_VERSION ? activeVersionTag === LATEST_NOCTALIA_VERSION.tag : !activeVersionTag);
-const isDocsRoot = pathname === '/' || pathname === '';
 
 function textFromHeadMeta(name: 'description' | 'twitter:card' | 'twitter:image') {
   const entry = head.find(({ tag, attrs }) => tag === 'meta' && attrs?.name === name);
@@ -27,22 +27,6 @@ function textFromHeadProperty(property: 'og:title' | 'og:description') {
   return typeof entry?.attrs?.content === 'string' ? entry.attrs.content : '';
 }
 
-function projectDisplayName() {
-  return project?.displayName ?? project?.label ?? 'Noctalia Projects';
-}
-
-function buildSeoTitle(pageTitle: string) {
-  // The landing page is the documentation index itself, not a product page.
-  if (isDocsRoot) return 'Noctalia Docs | Noctalia, Umbriel, Greeter, and Luciole documentation';
-  if (!project) return `${pageTitle} | Noctalia Docs`;
-
-  const projectName = projectDisplayName();
-  if (pathname === project.href || pageTitle === 'Overview') {
-    return `${projectName} Documentation | Noctalia Docs`;
-  }
-  return `${pageTitle} | ${projectName} Docs`;
-}
-
 function ogImagePathForRoute(pathname: string) {
   const clean = pathname.split(/[?#]/, 1)[0] || '/';
   const withoutTrailingSlash = clean.length > 1 ? clean.replace(/\/+$/, '') : clean;
@@ -51,7 +35,7 @@ function ogImagePathForRoute(pathname: string) {
 }
 
 const pageTitle = textFromHeadProperty('og:title') || 'Noctalia';
-const seoTitle = buildSeoTitle(pageTitle);
+const seoTitle = buildSeoTitle(pathname, pageTitle);
 const seoDescription =
   textFromHeadProperty('og:description') ||
   textFromHeadMeta('description') ||

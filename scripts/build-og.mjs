@@ -11,6 +11,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { createElement as h } from 'react';
 import sharp from 'sharp';
 import satori from 'satori';
+import { seoTitleParts } from '../src/lib/seo-title.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -19,7 +20,7 @@ const publicDir = join(root, 'public');
 const cacheFile = join(publicDir, 'og/.og-input-hashes.json');
 
 const WEBP_OPTIONS = { quality: 95, effort: 6 };
-const LAYOUT_VERSION = 11;
+const LAYOUT_VERSION = 12;
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
 const NOISE_OPACITY = 0.01;
@@ -68,29 +69,6 @@ function ogImagePathForRoute(pathname) {
 	const withoutTrailingSlash = clean.length > 1 ? clean.replace(/\/+$/, '') : clean;
 	if (withoutTrailingSlash === '/') return '/og/docs.webp';
 	return `/og/docs/${withoutTrailingSlash.replace(/^\/+/, '')}.webp`;
-}
-
-function projectLabelFromRoute(route) {
-	const project = route.replace(/^\/+/, '').split('/', 1)[0];
-	if (project === 'noctalia') return 'noctalia';
-	if (project === 'greeter') return 'noctalia greeter';
-	if (project === 'umbriel') return 'umbriel';
-	if (project === 'luciole') return 'luciole';
-	return 'docs';
-}
-
-function sectionFromRoute(route) {
-	const parts = route.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
-	if (parts.length <= 2) return '';
-	return parts
-		.slice(1, -1)
-		.map((part) =>
-			part
-				.split('-')
-				.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-				.join(' ')
-		)
-		.join(' / ');
 }
 
 async function walk(dir) {
@@ -187,9 +165,7 @@ function buildNoiseOverlay() {
 }
 
 function buildTree(page, logoDataUrl) {
-	const version = page.version.toLowerCase();
-	const section = page.section ? ` / ${page.section}` : '';
-	const eyebrow = `${version}${section}`;
+	const { title, site } = seoTitleParts(page.route, page.title);
 	const description = clip(page.description || 'Noctalia documentation and guides.', 260);
 
 	return h(
@@ -303,33 +279,19 @@ function buildTree(page, logoDataUrl) {
 								marginBottom: 20,
 							},
 						},
-						'Noctalia Docs'
+						site
 					),
 					h(
 						'div',
 						{
 							style: {
-								fontSize: 92,
+								fontSize: 72,
 								fontWeight: 600,
 								color: '#ece9f4',
-								lineHeight: 1.02,
+								lineHeight: 1.05,
 							},
 						},
-						'Noctalia'
-					),
-					h(
-						'div',
-						{
-							style: {
-								fontSize: 38,
-								fontWeight: 600,
-								color: '#a0ddc0',
-								lineHeight: 1.18,
-								marginTop: 14,
-								maxWidth: 850,
-							},
-						},
-						clip(`${eyebrow} / ${page.title}`, 86)
+						clip(title, 60)
 					),
 					h(
 						'div',
@@ -394,9 +356,7 @@ async function main() {
 	await writeOg(
 		{
 			route: '/',
-			version: 'docs',
-			section: '',
-			title: 'Documentation',
+			title: '',
 			description:
 				'Guides, configuration, and reference for the Noctalia family - the Noctalia desktop shell, the Umbriel Wayland compositor, and the Noctalia Greeter.',
 		},
@@ -415,8 +375,6 @@ async function main() {
 		await writeOg(
 			{
 				route,
-				version: projectLabelFromRoute(route),
-				section: sectionFromRoute(route),
 				title: frontmatter.title || 'Documentation',
 				description: frontmatter.description || 'Noctalia documentation and guides.',
 			},
