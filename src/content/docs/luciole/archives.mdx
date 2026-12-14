@@ -65,6 +65,8 @@ Opening or dragging archive members, creating archives and provider scratch file
 | Spanned `.z01` sets | Not supported; split-archive creation is not supported either |
 | `dump.sql.gz` (`.gz`, `.bz2`, `.xz`, `.zst` without `.tar`) | Browses and extracts as one file without the suffix; size is unknown until extracted |
 
+Luciole refuses to open or extract a 7z archive if its start header is incomplete or fails its checksum.
+
 Luciole asks for a password when one is needed and never stores it.
 
 Member names beginning with `@` or containing wildcard characters are treated literally. Encrypted archives with control characters in member names can still be refused because the command-line archive provider cannot reliably address those names.
