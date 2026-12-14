@@ -18,7 +18,7 @@ Below 760 logical pixels wide, the sidebar hides, and `F9` opens it as a drawer 
 
 ## Use Places
 
-Places holds Home, available user folders, Trash and your pinned folders. Pressing a place highlights it immediately. Release the mouse button on the same row to open it. Middle-click a Places, drive or remote row to open it in a new tab.
+Places holds Home, available user folders, Trash and your pinned folders. Pressing a place highlights it immediately. Release the mouse button on the same row to open it. Middle-click a place, mounted drive or connected share to open it in a new tab.
 
 Right-click a place and choose **Open In** to open it in a new tab, a new or existing split pane, or a new window. **New Tab** follows **Switch to New Folder Tabs**, and **Single Window** hides **New Window**.
 
@@ -50,13 +50,15 @@ Choose **Change Icon…** in a bookmark's context menu and pick a [Tabler icon](
 
 ## Show or hide Network
 
-In the flat sidebar, the **Remote** section lists **Network** followed by mounted and configured network shares, and appears whenever it has at least one row. In the folder tree, **Network**, mounted shares and configured system automounts appear at the end of **Folders**. **Settings → Appearance → Sidebar → Show Network** or Network's **Hide Network** menu item hides or restores **Network** in both sidebar modes while keeping mounted and configured shares visible. See [network folders](/luciole/network/).
+In the flat sidebar, the **Remote** section lists **Network** followed by mounted and configured network shares, and appears whenever it has at least one row. In the folder tree, **Network** and available shares appear at the end of **Folders**. **Settings → Appearance → Sidebar → Show Network** or Network's **Hide Network** menu item hides or restores **Network** in both sidebar modes while keeping shares visible. See [network folders](/luciole/network/).
 
 ## Use Drives
 
-In the flat sidebar, **Drives** starts with File System (`/`), followed by internal partitions and other local volumes. Attached USB drives, SD cards, phones, cameras and optical media appear in a separate **Removable** section below **Drives** whenever one or more are connected, and mounted or configured network shares appear under **Remote**. **Settings → Appearance → Sidebar → Show Drives** controls all drive, removable and share rows. Rows that remain visible in the same section keep their relative order when a drive or share is mounted or unmounted. The folder tree lists only mounted drives and configured system automounts under **Folders** without section headings. System mounts such as `/home` and bind mounts are not listed.
+In the flat sidebar, **Drives** starts with File System (`/`), followed by internal partitions and other local volumes. Attached USB drives, SD cards, phones, cameras and optical media appear in a separate **Removable** section below **Drives** whenever one or more are connected, and mounted or configured network shares appear under **Remote**. **Settings → Appearance → Sidebar → Show Drives** controls all drive, removable and share rows. Rows that remain visible in the same section keep their relative order when a drive or share is mounted or unmounted. System mounts such as `/home` and bind mounts are not listed.
 
-A mounted drive shows a bar of used space under its row, red at 90% used or more. Unmounted drives and filesystems that report no size have no bar. Hovering a mounted drive shows its mountpoint and free space.
+The folder tree lists drives under **Folders**, including drives that are still unmounted. Click an unmounted drive, press `Enter` on its row or right-click and choose **Mount and Open**. Once mounted, the drive opens and its row gains an arrow for expanding its folders. Configured system automounts can also be expanded directly.
+
+In the flat sidebar, a mounted drive shows a bar of used space under its row, red at 90% used or more. Unmounted drives and filesystems that report no size have no bar. Hovering a mounted drive shows its mountpoint and free space.
 
 Right-click a mounted drive for **Open**, its removal action when available, and **Properties**.
 
@@ -74,7 +76,7 @@ UUID=1234-abcd  /mnt/data  ext4  defaults,x-gvfs-show,x-gvfs-name=Data%20Disk  0
 
 ## Unlock an encrypted drive
 
-1. Click the LUKS drive's row under Drives or Removable.
+1. Click the LUKS drive in the sidebar.
 2. In **Unlock Drive**, enter the passphrase and choose **Unlock**.
 3. The mounted folder opens once unlocking succeeds. If it fails, click the drive again to retry.
 
