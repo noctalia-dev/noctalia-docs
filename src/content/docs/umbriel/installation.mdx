@@ -2,6 +2,8 @@
 title: Installing Umbriel
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 Umbriel is packaged for several Linux distributions. Prefer a distribution package when one is available; it provides the simplest installation and upgrade path. Otherwise, [build it from source](/umbriel/building/). Once installed, see [Getting started](/umbriel/getting-started/).
 
 :::note
@@ -32,21 +34,91 @@ sudo dnf install umbriel
 
 ## openSUSE
 
-The [Noctalia OBS repository](https://build.opensuse.org/project/show/home\:neifua\:Noctalia) provides [`umbriel-git`](https://build.opensuse.org/package/show/home\:neifua\:Noctalia/umbriel-git).
+### Stable release
 
-#### Tumbleweed
+Tumbleweed and Slowroll provide `umbriel` in the official repositories. On Leap, add the [Noctalia repository](https://build.opensuse.org/project/show/home\:neifua\:Noctalia) for your version first.
+
+<Tabs syncKey="opensuse">
+
+<TabItem label="Tumbleweed">
+
+```sh
+sudo zypper refresh
+sudo zypper install umbriel
+```
+
+</TabItem>
+<TabItem label="Slowroll">
+
+```sh
+sudo zypper refresh
+sudo zypper install umbriel
+```
+
+</TabItem>
+<TabItem label="Leap 16.1">
+
+```sh
+sudo zypper addrepo --refresh --name Noctalia https://download.opensuse.org/repositories/home:neifua:Noctalia/16.1/home:neifua:Noctalia.repo
+sudo zypper refresh
+sudo zypper install umbriel
+```
+
+</TabItem>
+<TabItem label="Leap 16.0">
+
+```sh
+sudo zypper addrepo --refresh --name Noctalia https://download.opensuse.org/repositories/home:neifua:Noctalia/16.0/home:neifua:Noctalia.repo
+sudo zypper refresh
+sudo zypper install umbriel
+```
+
+</TabItem>
+</Tabs>
+
+### Development version
+
+The Noctalia repository on the openSUSE Build Service provides [`umbriel-git`](https://build.opensuse.org/package/show/home\:neifua\:Noctalia/umbriel-git).
+
+<Tabs syncKey="opensuse">
+
+<TabItem label="Tumbleweed">
 
 ```sh
 sudo zypper addrepo --refresh --name Noctalia https://download.opensuse.org/repositories/home:neifua:Noctalia/openSUSE_Tumbleweed/home:neifua:Noctalia.repo
-sudo zypper refresh && sudo zypper install umbriel-git
+sudo zypper refresh
+sudo zypper install umbriel-git
 ```
 
-#### Slowroll
+</TabItem>
+<TabItem label="Slowroll">
 
 ```sh
 sudo zypper addrepo --refresh --name Noctalia https://download.opensuse.org/repositories/home:neifua:Noctalia/openSUSE_Slowroll/home:neifua:Noctalia.repo
-sudo zypper refresh && sudo zypper install umbriel-git
+sudo zypper refresh
+sudo zypper install umbriel-git
 ```
+
+</TabItem>
+<TabItem label="Leap 16.1">
+
+```sh
+sudo zypper addrepo --refresh --name Noctalia https://download.opensuse.org/repositories/home:neifua:Noctalia/16.1/home:neifua:Noctalia.repo
+sudo zypper refresh
+sudo zypper install umbriel-git
+```
+
+</TabItem>
+<TabItem label="Leap 16.0">
+
+```sh
+sudo zypper addrepo --refresh --name Noctalia https://download.opensuse.org/repositories/home:neifua:Noctalia/16.0/home:neifua:Noctalia.repo
+sudo zypper refresh
+sudo zypper install umbriel-git
+```
+
+</TabItem>
+</Tabs>
 
 ## Debian and Ubuntu
 
