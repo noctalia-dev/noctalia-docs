@@ -31,6 +31,8 @@ On NTFS-3G, use **Keep Both** or **Skip** when a file already exists. You can al
 
 On NTFS, FAT and exFAT drives, Luciole renames items whose names those filesystems do not allow. It replaces `\ : * ? " < > |` and control characters with `_`, replaces a final dot with `_` and drops trailing spaces, so `02:11` arrives as `02_11`.
 
+Moves to an NTFS-3G drive from another drive have no Undo: Luciole copies the items, checks the copy, then removes the originals.
+
 Undo and Redo check the contents of copied NTFS-3G folders. Changes to the filesystem's directory index size alone do not invalidate history. Edits to files or folder contents still do.
 
 On some FUSE mounts, Luciole needs hard links to copy a folder without overwriting existing files. Luciole checks for support before creating the destination folder. If the check fails, choose another destination or a mount that supports hard links.
