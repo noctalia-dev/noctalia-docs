@@ -106,6 +106,8 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom, sorti
 | `always_show_full_path` | `false` | Show the current folder's absolute path or location URI in an editable field. Applies live |
 | `single_click_location_edit` | `false` | When breadcrumbs are shown, edit the path with a single click on the current breadcrumb or unused space |
 | `browse_archives` | `true` | Open browses supported archives in Luciole; `false` opens them in the default application. **Browse Archive** stays in the context menu |
+| `archive_format` | `"zip"` | `"zip"`, `"tar"`, `"tar_gzip"`, `"tar_bzip2"`, `"tar_zstd"`, `"tar_xz"` or `"seven_zip"`; the Compress dialog's starting format |
+| `archive_compression_level` | `"balanced"` | `"fast"`, `"balanced"` or `"maximum"`; the Compress dialog's starting preset |
 | `confirm_permanent_deletion` | `true` | Ask before permanently deleting, including `Shift+Delete` and selections in Trash; Empty Trash and unavailable-Trash selections always ask |
 | `confirm_drive_removal` | `true` | Ask before Safely Remove, Eject or Unmount from the sidebar or its context menu |
 | `show_permanent_deletion` | `false` | Also show Delete Permanently where Move to Trash is available; unavailable-Trash selections always offer Delete Permanently |
