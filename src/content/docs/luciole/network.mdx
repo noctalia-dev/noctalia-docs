@@ -51,7 +51,7 @@ Permanent deletion refuses a folder that contains a mount point, including a sha
 
 ## Copy and move over the network
 
-Mounted, authenticated SFTP, SMB and WebDAV locations support copy and move through the installed GVfs backends. Some servers cannot keep symbolic links, raw filename bytes or every metadata field. Read-only targets, conflicts, disconnects and partial moves are reported as explicit outcomes. See [file operations](/luciole/file-operations/).
+Mounted, authenticated SFTP, SMB and WebDAV locations support copy and move through the installed GVfs backends. A move within one server is a rename on the server, so the data is not copied; if the server cannot rename, Luciole copies the item and then removes the original. Some servers cannot keep symbolic links, raw filename bytes or every metadata field. Read-only targets, conflicts, disconnects and partial moves are reported as explicit outcomes. See [file operations](/luciole/file-operations/).
 
 ## Fix "Operation not supported"
 
