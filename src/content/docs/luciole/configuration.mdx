@@ -32,6 +32,7 @@ typing_mode = "search"
 drop_action = "menu"
 browse_archives = true
 switch_to_new_tab = true
+tabs_per_pane = true
 confirm_permanent_deletion = true
 confirm_drive_removal = true
 restore_last_window = false
@@ -113,6 +114,7 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom, sorti
 | `confirm_drive_removal` | `true` | Ask before Safely Remove, Eject or Unmount from the sidebar or its context menu |
 | `show_permanent_deletion` | `false` | Also show Delete Permanently where Move to Trash is available; unavailable-Trash selections always offer Delete Permanently |
 | `switch_to_new_tab` | `true` | Switch to a folder opened in a new tab; disable to keep browsing the current tab |
+| `tabs_per_pane` | `true` | Give each split pane its own tabs. Set to `false` to [split individual tabs](/luciole/tabs-and-windows/#choose-how-tabs-and-split-view-work-together) |
 | `restore_last_window` | `false` | Reopen the last closed window's panes and tabs once, in a new window or at startup without a location |
 | `single_window` | `false` | Keep one window: launches with a path and FileManager1 show-items requests open tabs in it, launches without a path raise it, New Window opens a tab, and tab-moving entries leave the menus |
 | `terminal_command` | `""` | Terminal command with optional arguments, for example `"foot"`; empty uses `$TERMINAL`, then automatic discovery. See [Opening files](/luciole/opening-files/) |

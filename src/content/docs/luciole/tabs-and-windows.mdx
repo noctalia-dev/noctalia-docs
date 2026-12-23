@@ -6,9 +6,18 @@ Work in several folders at once with tabs, a split view or separate windows.
 
 ![Projects and Music open side by side, each with its own tab bar](../../../assets/luciole/tabs-split-view.webp)
 
+## Choose how tabs and split view work together
+
+Open **Settings → General → Tabs and Windows → Tabs per Pane**.
+
+- **On (default)** gives each pane its own tab bar. Switch folders on one side while keeping the other side in view.
+- **Off** gives the window one tab bar. Press `F3` to split just the current tab, then `Ctrl+T` to open a single folder in another tab. Switch back to find both folders, the focused side and the divider where you left them.
+
+The setting takes effect immediately in all windows. Turning it off keeps the two visible folders together in one split tab. All other folders remain open as separate tabs. Turning it on moves the right-hand folders of split tabs to the right tab bar.
+
 ## Open and manage tabs
 
-Each pane has its own tabs. You can switch folders on one side while keeping the other side in view. Each tab remembers its navigation history, search, selection and scroll position.
+Each folder view remembers its navigation history, search, selection and scroll position.
 
 | Action | Shortcut |
 | --- | --- |
@@ -20,11 +29,11 @@ Each pane has its own tabs. You can switch folders on one side while keeping the
 | Select a tab / Select the last tab | `Alt+1` through `Alt+8` / `Alt+9` |
 | Toggle split / Switch pane | `F3` / `F6` |
 
-Tab shortcuts apply to the focused pane. Click the plus button in either pane to open a tab there. Creating, duplicating or reopening a tab selects it immediately.
+With **Tabs per Pane** on, tab shortcuts apply to the focused pane. With it off, duplicating, moving, closing or reopening a tab includes both sides of its split.
 
 Turn off **Settings → Appearance → Always Show Tab Bar** to hide the bar in any pane with just one tab. **Center Tabs** groups tabs in the middle of each bar. When tabs do not fit, scroll the bar with the mouse wheel or rest the pointer near either end.
 
-You can open up to 32 tabs across all windows and panes. Opening a second pane uses one tab. At the limit, you can still move a tab into its own window.
+You can open up to 32 tabs across all windows and panes. Opening a second pane uses another tab only with **Tabs per Pane** on. At the limit, you can still move a tab into its own window.
 
 The main menu also ends with **Close Window**.
 
@@ -40,15 +49,19 @@ Middle-click a folder, breadcrumb or Places row, or use a folder's **Open In →
 
 ## Split the window
 
-Press `F3` to open the current folder in a new pane on the right. Click either pane or press `F6` to move focus. The toolbar and sidebar follow the focused pane. **Swap Panes** moves both tab sets to opposite sides.
+Press `F3` to open the current folder in a new pane on the right. Click either pane or press `F6` to move focus. The toolbar and sidebar follow the focused pane. **Swap Panes** exchanges the two sides.
 
-Press `Ctrl+Alt+Enter` on a folder to open it in the other pane's selected tab, creating the split if needed. You can also drop files onto a tab in either pane to target that folder.
+Press `Ctrl+Alt+Enter` on a folder to open it in the other pane, creating the split if needed. You can also drop files onto a tab to target the folder shown in its label.
+
+With **Tabs per Pane** off, `F3` keeps the focused side and `Ctrl+Alt+W` closes the focused side. Both affect only the current tab. `Ctrl+W` closes the whole tab.
+
+With **Tabs per Pane** on, closing a pane also closes its tabs.
 
 - Press `F3` again to keep the focused pane and close all tabs on the other side.
 - Press `Ctrl+Alt+W` to close the focused pane and all its tabs.
 - Press `Ctrl+W` to close just the current tab. Closing the last tab on one side ends the split.
 
-Use `Ctrl+Shift+T` to reopen recently closed tabs one at a time in the focused pane. Luciole remembers the last 16 closed tabs.
+Use `Ctrl+Shift+T` to reopen recently closed tabs one at a time. Luciole remembers the last 16 closed tabs.
 
 ## Reorder tabs and move them between panes or windows
 
@@ -66,8 +79,8 @@ Enable **Settings → General → Single Window**. Launching Luciole with a path
 
 ## Restore tabs
 
-Enable **Settings → General → Restore Tabs from Last Closed Window** to reopen the last closed window's tabs once, in a new window or on startup without a requested location. In split view, Luciole restores both tab lists, the selected tab on each side and the focused pane.
+Enable **Settings → General → Restore Tabs from Last Closed Window** to reopen the last closed window's tabs once, in a new window or on startup without a requested location. Luciole restores the selected tabs and focused side. With **Tabs per Pane** off, each tab keeps its own split.
 
-Older sessions can contain two folders per tab. At startup, Luciole puts each folder in its own tab, even if this brings the total above 32. Close tabs until fewer than 32 remain to open another.
+Turning on **Tabs per Pane** or restoring a session with it on can put more than 32 folders in separate tabs. Close tabs until fewer than 32 remain to open another.
 
 See [keyboard shortcuts](/luciole/keybinds/#tabs-and-windows) to change any shortcut.
