@@ -81,8 +81,8 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom, sorti
 | `thumbnail_checkerboard` | `true` | Checkerboard behind transparent areas of image and SVG thumbnails |
 | `show_hidden` | `false` | Hidden entries |
 | `show_backups` | `true` | Non-directory backup names ending in `~` |
-| `always_show_tab_bar` | `true` | Keep the tab bar visible with a single tab |
-| `center_tabs` | `false` | Group tabs in the middle of the tab bar instead of at its leading edge |
+| `always_show_tab_bar` | `true` | Keep the tab bar visible in panes with a single tab |
+| `center_tabs` | `false` | Group tabs in the middle of each tab bar |
 | `always_show_status_bar` | `false` | Keep the status bar visible when idle, showing item count and free space |
 | `compact_menus` | `true` | Use shorter context menu rows with caption-size text; disabling adds padding and uses body-size text |
 | `context_menu_icons` | `true` | Show action icons at the start of context menu rows; disabling removes the icon column only |
@@ -113,7 +113,7 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom, sorti
 | `confirm_drive_removal` | `true` | Ask before Safely Remove, Eject or Unmount from the sidebar or its context menu |
 | `show_permanent_deletion` | `false` | Also show Delete Permanently where Move to Trash is available; unavailable-Trash selections always offer Delete Permanently |
 | `switch_to_new_tab` | `true` | Switch to a folder opened in a new tab; disable to keep browsing the current tab |
-| `restore_last_window` | `false` | Reopen the tabs of the last closed window, once, in a new window or at startup without a location |
+| `restore_last_window` | `false` | Reopen the last closed window's panes and tabs once, in a new window or at startup without a location |
 | `single_window` | `false` | Keep one window: launches with a path and FileManager1 show-items requests open tabs in it, launches without a path raise it, New Window opens a tab, and tab-moving entries leave the menus |
 | `terminal_command` | `""` | Terminal command with optional arguments, for example `"foot"`; empty uses `$TERMINAL`, then automatic discovery. See [Opening files](/luciole/opening-files/) |
 | `sort_by` | `"name"` | `"name"`, `"type"`, `"size"`, `"modified"`, `"accessed"`, `"created"`, `"owner"`, `"group"`, `"permissions"`, `"location"`, `"items"` |
