@@ -15,14 +15,17 @@ luciole 'file:///path/to/folder'
 luciole /path/to/archive.zip
 ```
 
-Without an argument, Luciole opens Home. Pass a folder path, a URI or a [supported local archive](/luciole/archives/#browse-an-archive) to start elsewhere. Relative paths start in the directory where you ran the command. Remote addresses need the matching system backend. See [Network folders](/luciole/network/).
+By default, Luciole opens Home. Pass a folder path, a URI or a [supported local archive](/luciole/archives/#browse-an-archive) to start elsewhere. Relative paths start in the directory where you ran the command. Remote addresses need the matching system backend. See [Network folders](/luciole/network/).
 
-All windows share one Luciole process. Starting `luciole` while it runs opens a new window in that process, which costs far less memory than a separate instance. The process exits when its last window closes.
+Running `luciole` again opens another window unless you enable [Single Window](/luciole/tabs-and-windows/#keep-everything-in-one-window). All windows share one Luciole process, which exits when its last window closes.
+
+For a fresh window without [restoring tabs](/luciole/tabs-and-windows/#restore-tabs), run `luciole --new-window` or right-click Luciole's icon and choose **New Window** on launchers that support desktop actions. This opens Home unless you supply a location. With **Single Window** enabled, the request opens a new tab in the existing window.
 
 When you launch Luciole from a desktop menu or dock, Luciole requests focus as soon as the new window appears. This lets the desktop clear its busy pointer. Your compositor decides whether to focus the window.
 
 | Command | Effect |
 |---|---|
+| `luciole --new-window ~/Downloads` | Start a fresh window in Downloads |
 | `luciole --help` | Show command syntax |
 | `luciole --version` | Show the version and build revision |
 | `luciole completions <shell>` | Print `bash`, `zsh` or `fish` completions |
