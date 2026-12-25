@@ -6,7 +6,7 @@ Create, browse and extract archives without leaving Luciole.
 
 ## Create an archive
 
-Select native files or folders and choose **Compress**. Luciole creates ZIP, TAR and 7z archives. Compressed TAR variants (gzip, bzip2, XZ, Zstandard) depend on the installed archive library. When creating compressed archives, you can choose between Fast, Balanced and Maximum compression presets; uncompressed TAR skips this choice. The dialog opens on the format and preset you last used.
+Select native files or folders and choose **Compress**. Luciole creates ZIP, TAR and 7z archives in a private hidden staging folder beside the destination, so the destination filesystem needs room for the completed archive. The staging folder is excluded from the archive when the destination is inside a selected folder. Compressed TAR variants (gzip, bzip2, XZ, Zstandard) depend on the installed archive library. When creating compressed archives, you can choose between Fast, Balanced and Maximum compression presets; uncompressed TAR skips this choice. The dialog opens on the format and preset you last used.
 
 Symbolic links are stored as links with their original target text, not their contents. Absolute, outside-folder, missing and cyclic targets can be archived this way.
 
@@ -60,7 +60,7 @@ For a nested archive, the default extraction destination is beside the original 
 
 Extraction uses a private hidden staging folder beside its destination and checks available space there. A small `/tmp` does not limit the size of the extracted output. Capacity checks are estimates, so write errors are still reported. Archives that are unsafe or unsupported are refused with a message.
 
-Opening or dragging archive members, creating archives and provider scratch files still use temporary storage following `TMPDIR`, including private per-user folders configured through pam_tmpdir. Ancestors above the temporary and destination folders can allow search access while hiding directory listings.
+Opening or dragging archive members and provider scratch files use temporary storage following `TMPDIR`, including private per-user folders configured through pam_tmpdir. Libarchive's 7z encoder also spools compressed data in `TMPDIR`, so creating 7z archives needs temporary space in addition to destination space. Ancestors above the temporary and destination folders can allow search access while hiding directory listings.
 
 ## Supported inputs
 
