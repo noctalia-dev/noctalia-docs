@@ -14,6 +14,7 @@ search = ["Ctrl+F", "Ctrl+K"]
 open_in_new_tab = ["Ctrl+Return"]
 open_in_other_pane = ["Ctrl+Alt+Return"]
 open_in_new_window = ["Shift+Return"]
+show_in_containing_folder = ["Ctrl+Alt+O"]
 administrator_access = ["Alt+Shift+Return"]
 copy_target_path = ["Ctrl+Alt+C"]
 copy_target_uri = ["Ctrl+Alt+U"]
@@ -30,7 +31,7 @@ An unknown command id or malformed chord in `[browser.keybinds]` invalidates the
 Chords use key names such as `Return`, `Escape`, `Tab`, `space`, `BackSpace`, `Delete`, `Menu`, `Home`, `End`, `Page_Up`, `Page_Down`, `equal`, `minus`, `plus`, `comma`, `KP_Add`, `KP_0` and function keys such as `F4`. `Next` and `Prior` are aliases for `Page_Down` and `Page_Up`, and `Ctrl+,` and `Ctrl++` are accepted for `Ctrl+comma` and `Ctrl+plus`. Printable keys need `Ctrl`, `Alt` or another modifier; `Shift` alone is not enough, except for `validate` and `quick_preview`.
 
 :::note
-If another File Browser command already uses `Ctrl+Alt+C`, `Ctrl+Alt+U`, `Ctrl+Alt+Return` or `Shift+Return`, the corresponding newer default stays unassigned until you assign it. The same applies to Administrator Access if `Alt+Shift+Return` is already assigned.
+If another File Browser command already uses `Ctrl+Alt+C`, `Ctrl+Alt+U`, `Ctrl+Alt+Return`, `Shift+Return`, `Ctrl+Alt+O` or `Alt+Shift+Return`, the corresponding default stays unassigned while the conflict lasts.
 :::
 
 ## File Browser
@@ -57,6 +58,7 @@ If another File Browser command already uses `Ctrl+Alt+C`, `Ctrl+Alt+U`, `Ctrl+A
 | Open in New Tab in Background | `Ctrl+Shift+Return` | `open_in_new_tab_background` |
 | Open in Other Pane | `Ctrl+Alt+Return` | `open_in_other_pane` |
 | Open in New Window | `Shift+Return` | `open_in_new_window` |
+| Show in Containing Folder | `Ctrl+Alt+O` | `show_in_containing_folder` |
 | Toggle Selection | `Ctrl+space` | `toggle_selection` |
 | Rename | `F2` | `rename` |
 | Create Folder | `Ctrl+Shift+N` | `create_folder` |
