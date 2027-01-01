@@ -20,7 +20,7 @@ const publicDir = join(root, 'public');
 const cacheFile = join(publicDir, 'og/.og-input-hashes.json');
 
 const WEBP_OPTIONS = { quality: 95, effort: 6 };
-const LAYOUT_VERSION = 12;
+const LAYOUT_VERSION = 13;
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
 const NOISE_OPACITY = 0.01;
@@ -67,7 +67,6 @@ function routeFromContentPath(file) {
 function ogImagePathForRoute(pathname) {
 	const clean = pathname.split(/[?#]/, 1)[0] || '/';
 	const withoutTrailingSlash = clean.length > 1 ? clean.replace(/\/+$/, '') : clean;
-	if (withoutTrailingSlash === '/') return '/og/docs.webp';
 	return `/og/docs/${withoutTrailingSlash.replace(/^\/+/, '')}.webp`;
 }
 
@@ -75,6 +74,7 @@ async function walk(dir) {
 	const entries = await readdir(dir, { withFileTypes: true });
 	const files = [];
 	for (const entry of entries) {
+		if (dir === contentDir && entry.name !== 'noctalia') continue;
 		const path = join(dir, entry.name);
 		if (entry.isDirectory()) {
 			files.push(...(await walk(path)));
@@ -352,20 +352,6 @@ async function main() {
 	const globalDigest = buildGlobalDigest(fontW400, fontW600, logo);
 	const previousCache = await loadInputCache();
 	const nextCache = {};
-
-	await writeOg(
-		{
-			route: '/',
-			title: '',
-			description:
-				'Guides, configuration, and reference for the Noctalia family - the Noctalia desktop shell, the Umbriel Wayland compositor, and the Noctalia Greeter.',
-		},
-		logo,
-		fonts,
-		globalDigest,
-		previousCache,
-		nextCache
-	);
 
 	const files = (await walk(contentDir)).sort();
 	for (const file of files) {

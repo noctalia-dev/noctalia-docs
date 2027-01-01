@@ -5,11 +5,7 @@ import Search from 'virtual:starlight/components/Search';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
-import {
-  LATEST_NOCTALIA_VERSION,
-  noctaliaVersionFromPath,
-  projectFromPath,
-} from '../lib/projects';
+import { noctaliaVersionFromPath, projectFromPath } from '../lib/projects';
 
 const pathname = Astro.url.pathname;
 const project = projectFromPath(pathname);
@@ -21,18 +17,16 @@ const faqHref =
     ? activeVersionTag
       ? `/noctalia/${activeVersionTag}/getting-started/faq/`
       : '/noctalia/getting-started/faq/'
-    : project?.faqHref;
+    : undefined;
 ---
 
-<div class="header-inner" data-latest-noctalia-path={LATEST_NOCTALIA_VERSION?.path}>
+<div class="header-inner">
   <div class="title-wrapper sl-flex">
     <SiteTitle />
     <span class="docs-pill">docs</span>
   </div>
-  <div class:list={['header-search sl-flex print:hidden', { 'no-project': !project }]}>
-    {/* On the docs landing page the trigger is hidden, but the dialog must stay
-        rendered so the Ctrl+K shortcut still opens a working, unscoped search. */}
-    <div class="site-search" data-trigger-hidden={!project ? '' : undefined}>
+  <div class="header-search sl-flex print:hidden">
+    <div class="site-search">
       {shouldRenderSearch && <Search />}
     </div>
     <a href={faqHref ?? '#'} class="faq-button" hidden={!faqHref}>
@@ -63,36 +57,8 @@ const faqHref =
   </div>
 </div>
 
-<script>
-  function rewriteLandingNoctaliaLinks() {
-    const latestPath = document.querySelector<HTMLElement>('.header-inner')?.dataset.latestNoctaliaPath;
-    if (latestPath && (window.location.pathname === '/' || window.location.pathname === '')) {
-      document.querySelectorAll<HTMLAnchorElement>('a[href^="/noctalia/"]').forEach((anchor) => {
-        if (!anchor.pathname.startsWith('/noctalia/v') && !anchor.hasAttribute('data-version-pill')) {
-          anchor.href = anchor.href.replace('/noctalia/', latestPath);
-        }
-      });
-    }
-  }
-
-  rewriteLandingNoctaliaLinks();
-  document.addEventListener('astro:page-load', () => {
-    rewriteLandingNoctaliaLinks();
-  });
-</script>
-
 <style>
   .faq-button[hidden] {
-    display: none;
-  }
-
-  /* Collapse the wrapper without removing the subtree: `display: contents`
-     keeps the dialog in the DOM and out of the header layout. */
-  .site-search[data-trigger-hidden] {
-    display: contents;
-  }
-
-  .site-search[data-trigger-hidden] :global(button[data-open-modal]) {
     display: none;
   }
 
@@ -136,10 +102,6 @@ const faqHref =
     align-items: center;
     justify-content: center;
     gap: 1rem;
-  }
-
-  .header-search.no-project {
-    justify-content: center;
   }
 
   .right-group,

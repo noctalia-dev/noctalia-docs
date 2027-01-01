@@ -7,13 +7,8 @@ import type {
 export interface Project {
   id: string;
   label: string;
-  description: string;
   href: string;
-  /** Route prefix used to match pages belonging to this project; defaults to `href`. */
-  pathPrefix?: string;
   sidebarLabel: string;
-  /** Header FAQ link; only set for projects with an FAQ page. */
-  faqHref?: string;
 }
 
 export interface VersionEntry {
@@ -38,38 +33,12 @@ export const LATEST_NOCTALIA_VERSION: VersionEntry | undefined = NOCTALIA_VERSIO
   (versionEntry) => versionEntry.isLatest
 );
 
-const defaultNoctaliaHref = LATEST_NOCTALIA_VERSION?.path ?? '/noctalia/';
-
-export const PROJECTS: readonly Project[] = [
+const PROJECTS: readonly Project[] = [
   {
     id: 'noctalia',
-    label: 'Noctalia',
-    description: 'Desktop shell',
-    href: defaultNoctaliaHref,
-    pathPrefix: '/noctalia/',
+    label: 'Noctalia Shell',
+    href: '/noctalia/',
     sidebarLabel: 'Noctalia',
-    faqHref: `${defaultNoctaliaHref}getting-started/faq/`,
-  },
-  {
-    id: 'greeter',
-    label: 'Noctalia Greeter',
-    description: 'greetd greeter',
-    href: '/greeter/',
-    sidebarLabel: 'Noctalia Greeter',
-  },
-  {
-    id: 'umbriel',
-    label: 'Umbriel',
-    description: 'Wayland compositor',
-    href: '/umbriel/',
-    sidebarLabel: 'Umbriel',
-  },
-  {
-    id: 'luciole',
-    label: 'Luciole',
-    description: 'File manager',
-    href: '/luciole/',
-    sidebarLabel: 'Luciole',
   },
 ];
 
@@ -103,11 +72,7 @@ export function resolveNoctaliaVersionHref(
 }
 
 export function projectFromPath(pathname: string): Project | undefined {
-  return PROJECTS.find(({ href, pathPrefix }) => {
-    const matchHref = pathPrefix ?? href;
-    const prefix = matchHref.slice(0, -1);
-    return pathname === prefix || pathname.startsWith(matchHref);
-  });
+  return PROJECTS.find(({ href }) => pathname === href.slice(0, -1) || pathname.startsWith(href));
 }
 
 export function noctaliaVersionFromPath(pathname: string): string | undefined {

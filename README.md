@@ -1,7 +1,9 @@
 
 ## Documentation source
 
-All documentation in this repository is synchronized from the relevant external Noctalia repositories. This repository is used as the published documentation mirror, so pull requests and issues are disabled here. To propose a documentation change, update the corresponding source repository instead.
+The Noctalia Shell manual is synchronized from the Shell repository. This repository is used as the published documentation mirror, so pull requests and issues are disabled here. To propose a documentation change, update the Shell repository instead.
+
+URLs of manuals that have moved elsewhere redirect to their new location; see `astro.config.mjs`.
 
 ## Dependency maintenance
 
@@ -41,7 +43,7 @@ Inside of your Astro + Starlight project, you'll see the following folders and f
 └── tsconfig.json
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+Starlight exposes each `.md` or `.mdx` file in `src/content/docs/noctalia/` as a route based on its file name. `/` redirects to the latest release.
 
 Images can be added to `src/assets/` and embedded in Markdown with a relative link.
 

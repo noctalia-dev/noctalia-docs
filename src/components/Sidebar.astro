@@ -4,7 +4,6 @@ import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.ast
 import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
 import {
   NOCTALIA_VERSIONS,
-  PROJECTS,
   pickProjectSidebarEntries,
   projectFromPath,
   remapNoctaliaSidebarEntries,
@@ -42,32 +41,8 @@ const rawSublist = pickProjectSidebarEntries(sidebar, pathname);
 const sublist = remapNoctaliaSidebarEntries(rawSublist, pathname, activeVersionPrefix);
 ---
 
-<nav class="project-navigation" aria-label="Documentation projects">
-  <span class="project-navigation-label">Project</span>
-  <details class="project-switcher" name="sidebar-switcher">
-    <summary>
-      <span>
-        <strong>{activeProject?.label ?? 'Noctalia Docs'}</strong>
-        <small>{activeProject?.description ?? 'Choose a project'}</small>
-      </span>
-    </summary>
-    <ul>
-      {PROJECTS.map((project) => (
-        <li>
-          <a
-            href={project.href}
-            aria-current={project.id === activeProject?.id ? 'page' : undefined}
-          >
-            <strong>{project.label}</strong>
-            <small>{project.description}</small>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </details>
-
-  {isNoctalia && versionsData.length > 0 && (
-    <div class="version-navigation">
+{isNoctalia && versionsData.length > 0 && (
+    <nav class="version-navigation" aria-label="Noctalia Shell versions">
       <span class="project-navigation-label">Version</span>
       <details class="project-switcher version-switcher" name="sidebar-switcher">
         <summary>
@@ -90,9 +65,8 @@ const sublist = remapNoctaliaSidebarEntries(rawSublist, pathname, activeVersionP
           ))}
         </ul>
       </details>
-    </div>
-  )}
-</nav>
+    </nav>
+)}
 
 {sublist.length > 0 && (
   <SidebarPersister>
@@ -105,14 +79,10 @@ const sublist = remapNoctaliaSidebarEntries(rawSublist, pathname, activeVersionP
 </div>
 
 <style>
-  .project-navigation {
+  .version-navigation {
     margin-block-end: 1rem;
     padding-block-end: 1rem;
     border-block-end: 1px solid var(--sl-color-gray-5);
-  }
-
-  .version-navigation {
-    margin-block-start: 0.75rem;
   }
 
   .project-navigation-label {

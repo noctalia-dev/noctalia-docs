@@ -30,7 +30,6 @@ function textFromHeadProperty(property: 'og:title' | 'og:description') {
 function ogImagePathForRoute(pathname: string) {
   const clean = pathname.split(/[?#]/, 1)[0] || '/';
   const withoutTrailingSlash = clean.length > 1 ? clean.replace(/\/+$/, '') : clean;
-  if (withoutTrailingSlash === '/') return '/og/docs.webp';
   return `/og/docs/${withoutTrailingSlash.replace(/^\/+/, '')}.webp`;
 }
 
@@ -62,6 +61,13 @@ const enhancedHead = head.map((entry) => {
 });
 ---
 
+{!project && (
+  <script is:inline>
+    // Static hosts serving 404.html can still recover unknown component bookmarks.
+    const movedProject = location.pathname.match(/^\/(umbriel|luciole)(?:\/|$)/);
+    if (movedProject) location.replace(`https://pollendesktop.com/docs/${movedProject[1]}/`);
+  </script>
+)}
 {enhancedHead.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
 <slot />
 <meta data-pagefind-filter={`project:${project?.id ?? 'projects'}`} />

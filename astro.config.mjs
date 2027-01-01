@@ -1,17 +1,75 @@
 // @ts-check
+import { globSync, readFileSync } from "node:fs";
+import { writeFile } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import starlight from "@astrojs/starlight";
 import { remarkHeadingId } from "remark-custom-heading-id";
 import { pagefindCodeWeight } from "./src/lib/pagefind-code-weight";
 
-// https://astro.build/config
+const pollen = "https://pollendesktop.com/docs/";
+const topics = {
+  "umbriel/configuration": "reference/configuration",
+  "umbriel/keybinds": "reference/shortcuts",
+  "umbriel/ipc": "reference/umbriel-ipc",
+  "umbriel/actions": "reference/actions",
+  "luciole/configuration": "reference/luciole",
+  "luciole/keybinds": "reference/luciole-shortcuts",
+  "luciole/settings": "file-settings",
+  "luciole/file-picker": "file-picker",
+};
+
+// Astro emits HTML redirects for static hosts. Also emit permanent HTTP rules
+// for hosts that support _redirects, with specific topics before wildcards.
+const redirects = new Map();
+const rules = [];
+for (const [path, target] of Object.entries(topics)) {
+  redirects.set(`/${path}`, `${pollen}${target}/`);
+}
+for (const project of ["umbriel", "luciole"]) {
+  redirects.set(`/${project}`, `${pollen}${project}/`);
+}
+for (const [path, target] of redirects) {
+  rules.push(`${path} ${target} 301`, `${path}/ ${target} 301`);
+}
+for (const project of ["umbriel", "luciole"]) {
+  const target = `${pollen}${project}/`;
+  rules.push(`/${project}/* ${target} 301`);
+  // The old sources are not published; their paths tell us which pages need a redirect.
+  for (const file of globSync(`${project}/**/*.mdx`, { cwd: new URL("./src/content/docs/", import.meta.url) })) {
+    const path = "/" + file.replace(/(?:\/index)?\.mdx$/, "");
+    if (!redirects.has(path)) redirects.set(path, target);
+  }
+}
+
+// Shell manuals still link to the Greeter guides, which are kept only in its repository.
+const greeter = "https://github.com/noctalia-dev/noctalia-greeter/blob/HEAD/docs/user/";
+for (const page of ["installation", "building-from-source", "configuration", "sync", "displays", "input", "troubleshooting"]) {
+  redirects.set(`/greeter/${page}`, { status: 302, destination: `${greeter}${page}.md` });
+  rules.push(`/greeter/${page} ${greeter}${page}.md 302`, `/greeter/${page}/ ${greeter}${page}.md 302`);
+}
+redirects.set("/greeter", { status: 302, destination: `${greeter}index.md` });
+rules.push(`/greeter/* ${greeter}index.md 302`);
+
+// The root opens the latest release. Temporary, because the target moves with each one.
+const versions = JSON.parse(readFileSync(new URL("./src/data/versions.json", import.meta.url), "utf8"));
+const home = versions.find((entry) => entry.isLatest)?.path ?? "/noctalia/";
+redirects.set("/", { status: 302, destination: home });
+rules.push(`/ ${home} 302`);
+
 export default defineConfig({
   site: "https://docs.noctalia.dev",
+  redirects: Object.fromEntries(redirects),
   vite: {
     logLevel: "error",
   },
   integrations: [
+    {
+      name: "host-redirects",
+      hooks: {
+        "astro:build:done": ({ dir }) => writeFile(new URL("_redirects", dir), rules.join("\n") + "\n"),
+      },
+    },
     pagefindCodeWeight(),
     starlight({
       components: {
@@ -227,189 +285,6 @@ export default defineConfig({
                 },
               ],
             },
-          ],
-        },
-        {
-          label: "Noctalia Greeter",
-          items: [
-            { label: "Overview", link: "greeter/" },
-            { label: "Installation", link: "greeter/installation/" },
-            {
-              label: "Building from source",
-              link: "greeter/building-from-source/",
-            },
-            { label: "Configuration", link: "greeter/configuration/" },
-            { label: "Sync with Noctalia", link: "greeter/sync/" },
-            { label: "Displays", link: "greeter/displays/" },
-            { label: "Keyboard and cursor", link: "greeter/input/" },
-            { label: "Troubleshooting", link: "greeter/troubleshooting/" },
-          ],
-        },
-        {
-          label: "Umbriel",
-          items: [
-            { label: "Overview", link: "umbriel/" },
-            {
-              label: "Getting started",
-              items: [
-                { label: "Installation", link: "umbriel/installation/" },
-                { label: "Building from source", link: "umbriel/building/" },
-                { label: "Getting started", link: "umbriel/getting-started/" },
-              ],
-            },
-            {
-              label: "Layouts",
-              items: [
-                { label: "Choosing a layout", link: "umbriel/layout/" },
-                { label: "Scrolling", link: "umbriel/layout-scrolling/" },
-                { label: "Dwindle", link: "umbriel/layout-dwindle/" },
-                { label: "Master", link: "umbriel/layout-master/" },
-                { label: "Stacking", link: "umbriel/layout-stacking/" },
-              ],
-            },
-            {
-              label: "Windows",
-              items: [
-                {
-                  label: "Window sizing and states",
-                  link: "umbriel/window-states/",
-                },
-                { label: "Tab groups", link: "umbriel/tab-groups/" },
-              ],
-            },
-            {
-              label: "Workspaces",
-              items: [
-                { label: "Choosing a setup", link: "umbriel/workspaces/" },
-                { label: "Setups", link: "umbriel/workspaces-setups/" },
-                { label: "Switching", link: "umbriel/workspaces-switching/" },
-                {
-                  label: "Moving between monitors",
-                  link: "umbriel/workspaces-moving/",
-                },
-                {
-                  label: "Configuration",
-                  link: "umbriel/workspaces-configuration/",
-                },
-                { label: "Scratchpads", link: "umbriel/scratchpads/" },
-              ],
-            },
-            {
-              label: "Overviews",
-              items: [
-                { label: "Workspaces", link: "umbriel/workspaces-overview/" },
-                { label: "Spread", link: "umbriel/spread-overview/" },
-              ],
-            },
-            {
-              label: "Displays and input",
-              items: [
-                { label: "Outputs", link: "umbriel/outputs/" },
-                {
-                  label: "HDR, VRR, and tearing",
-                  link: "umbriel/display-features/",
-                },
-                { label: "Input devices", link: "umbriel/input/" },
-                {
-                  label: "Pointer and focus",
-                  link: "umbriel/pointer-and-focus/",
-                },
-                { label: "Keybinds", link: "umbriel/keybinds/" },
-                { label: "Game streaming", link: "umbriel/streaming/" },
-              ],
-            },
-            {
-              label: "Look and feel",
-              items: [
-                { label: "Appearance", link: "umbriel/appearance/" },
-                { label: "Title bars", link: "umbriel/title-bars/" },
-                { label: "Animation", link: "umbriel/animation/" },
-                { label: "Effects", link: "umbriel/effects/" },
-                { label: "Layer rules", link: "umbriel/layer-rules/" },
-              ],
-            },
-            {
-              label: "Window rules",
-              items: [
-                { label: "Overview", link: "umbriel/window-rules/" },
-                { label: "Placement", link: "umbriel/window-rules-placement/" },
-                {
-                  label: "Appearance",
-                  link: "umbriel/window-rules-appearance/",
-                },
-                { label: "Behavior", link: "umbriel/window-rules-behavior/" },
-              ],
-            },
-            {
-              label: "Reference",
-              items: [
-                { label: "Configuration", link: "umbriel/configuration/" },
-                { label: "Actions", link: "umbriel/actions/" },
-                { label: "IPC", link: "umbriel/ipc/" },
-                { label: "Security", link: "umbriel/security/" },
-              ],
-            },
-            { label: "X11 applications", link: "umbriel/xwayland/" },
-            { label: "Troubleshooting", link: "umbriel/troubleshooting/" },
-          ],
-        },
-        {
-          label: "Luciole",
-          items: [
-            { label: "Overview", link: "luciole/" },
-            {
-              label: "Getting started",
-              items: [
-                { label: "Installation", link: "luciole/installation/" },
-                { label: "Building from source", link: "luciole/building/" },
-                { label: "Getting started", link: "luciole/getting-started/" },
-                { label: "File picker", link: "luciole/file-picker/" },
-              ],
-            },
-            {
-              label: "Basics",
-              items: [
-                { label: "Navigation", link: "luciole/navigation/" },
-                { label: "Views", link: "luciole/views/" },
-                {
-                  label: "Tabs and split view",
-                  link: "luciole/tabs-and-windows/",
-                },
-                { label: "Sidebar and drives", link: "luciole/sidebar/" },
-                {
-                  label: "Preview and Properties",
-                  link: "luciole/preview-and-properties/",
-                },
-              ],
-            },
-            {
-              label: "Files",
-              items: [
-                { label: "File operations", link: "luciole/file-operations/" },
-                { label: "Undo and redo", link: "luciole/undo-redo/" },
-                { label: "Trash", link: "luciole/trash/" },
-                { label: "Archives", link: "luciole/archives/" },
-                { label: "Opening files", link: "luciole/opening-files/" },
-                { label: "Custom scripts", link: "luciole/scripts/" },
-              ],
-            },
-            {
-              label: "Network",
-              items: [{ label: "Network folders", link: "luciole/network/" }],
-            },
-            {
-              label: "Customize",
-              items: [
-                { label: "Settings", link: "luciole/settings/" },
-                { label: "Theming", link: "luciole/theming/" },
-                {
-                  label: "Configuration reference",
-                  link: "luciole/configuration/",
-                },
-                { label: "Keyboard shortcuts", link: "luciole/keybinds/" },
-              ],
-            },
-            { label: "Troubleshooting", link: "luciole/troubleshooting/" },
           ],
         },
       ],
